@@ -21,6 +21,10 @@ public sealed class RulesConfig
     /// <summary>Momentum tokens a Nudge costs for each space it moves you (decision #151).</summary>
     public required int NudgeCost { get; init; }
     public required int PrecisionRollCost { get; init; }
+    /// <summary>Momentum tokens the Hustler spends on their once-a-lap move reroll (decision #167). 0 makes it free.</summary>
+    public int HustlerRerollCost { get; init; }
+    /// <summary>How many times its printed base rent a bare lot charges: no buildings, owner without the whole group (decision #167).</summary>
+    public int BareLotRentMultiplier { get; init; } = 1;
 
     // Section 15.1, 15.2 and 16.2: GO and taxes.
     public required int GoSalary { get; init; }

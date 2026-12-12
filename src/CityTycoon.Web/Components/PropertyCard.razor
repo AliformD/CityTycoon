@@ -72,9 +72,9 @@
                 string[] labels = ["Base rent", "1 house", "2 houses", "3 houses", "4 houses", "Hotel", "Skyscraper"];
                 for (int level = 0; level < labels.Length; level++)
                 {
-                    <tr class="@(owned?.Level == level && owned.OwnerId != null ? "current" : "")"><th scope="row">@labels[level]</th><td>@UiHelpers.Money(def.Rents![level])</td></tr>
+                    <tr class="@(owned?.Level == level && owned.OwnerId != null ? "current" : "")"><th scope="row">@labels[level]</th><td>@UiHelpers.Money(level == 0 ? def.Rents![0] * Content.Rules.BareLotRentMultiplier : def.Rents![level])</td></tr>
                 }
-                <tr><th scope="row">Whole group, no buildings</th><td>@UiHelpers.Money(def.Rents![0] * 2)</td></tr>
+                <tr><th scope="row">Whole group, no buildings</th><td>@UiHelpers.Money(def.Rents![0] * Content.Rules.BareLotRentMultiplier * 2)</td></tr>
                 <tr><th scope="row">Cost per building level</th><td>@UiHelpers.Money(def.HouseCost)</td></tr>
                 @if (owned != null && owned.OwnerId != null && owned.Level < Content.Rules.SkyscraperLevel && owned.NextLevelCost != CityTycoon.Engine.Rules.BuildingRules.LevelCost(Content, def, owned.Level + 1))
                 {

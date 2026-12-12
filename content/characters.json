@@ -13,7 +13,7 @@
     {
       "id": "hustler",
       "name": "The Hustler",
-      "text": "Once per lap, when you roll to move, you may roll one of your dice again. Your Stadium pick triples rent instead of doubling it. Your free Casino chip is 50% bigger.",
+      "text": "Once per lap, when you roll to move, you may spend 1 Momentum token to roll one of your dice again. Your Stadium pick triples rent instead of doubling it. Your free Casino chip is 50% bigger.",
       "modifiers": [ { "type": "MoveReroll" }, { "type": "StadiumMultiplier", "value": 3 }, { "type": "CasinoChipBonus", "value": 50 } ]
     },
     {

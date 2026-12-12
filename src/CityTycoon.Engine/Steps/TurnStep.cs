@@ -138,7 +138,7 @@ public sealed class TurnStep : Step
 
             case TurnStage.MoveReroll:
                 return StepResult.WaitFor(new PendingDecision(PlayerId, DecisionKind.RerollMove,
-                    $"You rolled {(Die2 == 0 ? $"{Die1}" : $"{Die1} + {Die2} = {Die1 + Die2}")}. Use your Hustler reroll on one die? You get one each lap.",
+                    $"You rolled {(Die2 == 0 ? $"{Die1}" : $"{Die1} + {Die2} = {Die1 + Die2}")}. Use your Hustler reroll on one die? You get one each lap{(ctx.Rules.HustlerRerollCost > 0 ? $", and it costs {ctx.Rules.HustlerRerollCost} Momentum token{(ctx.Rules.HustlerRerollCost == 1 ? "" : "s")}" : "")}.",
                     Dice: Die2 == 0 ? [Die1] : [Die1, Die2]));
 
             case TurnStage.DiceKept:
@@ -364,10 +364,12 @@ public sealed class TurnStep : Step
                 break;
 
             case RerollDice reroll:
-                // The Hustler rolls one die of this roll again (decisions #152 and #153). It's used up until the next GO.
+                // The Hustler rolls one die of this roll again (decisions #152 and #153). It's used up until the next GO,
+                // and it costs Momentum tokens (decision #167).
                 player.MoveRerollUsed = true;
+                player.Momentum -= ctx.Rules.HustlerRerollCost;
                 RerolledDie = reroll.Die;
-                ctx.Emit(new MoveRerolled(PlayerId, Die1, Die2, RerolledDie));
+                ctx.Emit(new MoveRerolled(PlayerId, Die1, Die2, RerolledDie, ctx.Rules.HustlerRerollCost));
                 Stage = TurnStage.RerollOne;
                 break;
 
@@ -441,7 +443,8 @@ public sealed class TurnStep : Step
         DetourWindow = null;
         DetourPlayed = false;
 
-        if (fromRoll && !player.MoveRerollUsed && RuleModifiers.MoveReroll(ctx.State, ctx.Content, PlayerId) != null && !FirstLap.NoMomentum(ctx, player))
+        if (fromRoll && !player.MoveRerollUsed && RuleModifiers.MoveReroll(ctx.State, ctx.Content, PlayerId) != null && !FirstLap.NoMomentum(ctx, player)
+            && MomentumRules.CanSpend(player, ctx.Rules.HustlerRerollCost))
         {
             Stage = TurnStage.MoveReroll;
             return StepResult.Continue;

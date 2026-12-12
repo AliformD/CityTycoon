@@ -382,7 +382,8 @@ public sealed record CasinoRerolled(int PlayerId, string What) : GameEvent;
 /// <paramref name="Die1"/> and <paramref name="Die2"/> are the old dice; <paramref name="Die"/> is which one (0 or 1) was rolled again.
 /// Saves from before decision #153 have no Die: then the whole roll was thrown again.
 /// </summary>
-public sealed record MoveRerolled(int PlayerId, int Die1, int Die2, int? Die = null) : GameEvent;
+/// <summary>The Hustler rerolled one die of their move. <c>Cost</c> is the Momentum tokens it took (decision #167).</summary>
+public sealed record MoveRerolled(int PlayerId, int Die1, int Die2, int? Die = null, int Cost = 0) : GameEvent;
 
 /// <summary>
 /// The Politician took a vote contract: the cash moved, and <c>Deal.ToId</c> (the Politician) must vote <c>Deal.Choice</c>,
@@ -410,7 +411,7 @@ public sealed record BidEdgeWon(int PlayerId, string PropertyId, int Bid, int To
 
 // ----- City Council (Section 11) -----
 
-/// <summary>A City Council session begins. A Regular one is at the end of every 4th round; an Emergency one comes from City Hall or a card.</summary>
+/// <summary>A City Council session begins. A Regular one is at the end of every 6th round (decision #167); an Emergency one comes from City Hall or a card.</summary>
 public sealed record CouncilStarted(bool Emergency, int SetterId) : GameEvent;
 
 /// <summary>A session was called off, for example because no ordinance in the deck could do anything.</summary>

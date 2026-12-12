@@ -25,6 +25,10 @@ public static class TestContent
         ["firstLapNoMomentum"] = false,
         ["silentAuctionFor"] = "firstOfSet",
         ["lastPieceDownPayments"] = true,
+        // Decision #167 changed these; rule tests keep the old numbers. TuneUpTests checks the new ones.
+        ["councilEveryNRounds"] = 4,
+        ["bareLotRentMultiplier"] = 1,
+        ["hustlerRerollCost"] = 0,
     });
 
     /// <summary>A copy of the default content with some rules.json numbers changed.</summary>

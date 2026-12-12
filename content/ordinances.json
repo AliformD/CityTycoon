@@ -6,11 +6,11 @@
   // "lasting": true keeps the ordinance on the table forever (only Historic Preservation).
   // The "effect" names a small class in src/CityTycoon.Engine/Ordinances (see OrdinanceEffects.cs) plus its settings.
   "ordinances": [
-    { "id": "rezone-up", "name": "Rezone Up", "copies": 3, "target": "district",
+    { "id": "rezone-up", "name": "Rezone Up", "copies": 4, "target": "district",
       "text": "The chosen district goes up one zoning level.",
       "effect": { "type": "Rezone", "direction": 1 } },
 
-    { "id": "downzone", "name": "Downzone", "copies": 2, "target": "district",
+    { "id": "downzone", "name": "Downzone", "copies": 1, "target": "district",
       "text": "The chosen district goes down one zoning level. Buildings already there stay (grandfathering).",
       "effect": { "type": "Rezone", "direction": -1 } },
 

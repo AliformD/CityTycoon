@@ -147,8 +147,8 @@ public static class EventDescriber
             PerkPaid p => $"{Name(p.FromId)} paid ${p.Amount} to {Name(p.ToId)} ({p.Perk}).",
             CasinoRerolled r => $"{Name(r.PlayerId)} used their Hustler reroll on the {r.What}.",
             MoveRerolled r => r.Die is int die
-                ? $"{Name(r.PlayerId)} didn't like {(r.Die2 == 0 ? $"a {r.Die1}" : $"{r.Die1} + {r.Die2}")} and used their Hustler reroll on the {(die == 0 ? r.Die1 : r.Die2)} (once per lap)."
-                : $"{Name(r.PlayerId)} didn't like {(r.Die2 == 0 ? $"a {r.Die1}" : $"{r.Die1} + {r.Die2}")} and used their Hustler reroll (once per lap).",
+                ? $"{Name(r.PlayerId)} didn't like {(r.Die2 == 0 ? $"a {r.Die1}" : $"{r.Die1} + {r.Die2}")} and used their Hustler reroll on the {(die == 0 ? r.Die1 : r.Die2)} ({RerollCost(r.Cost)})."
+                : $"{Name(r.PlayerId)} didn't like {(r.Die2 == 0 ? $"a {r.Die1}" : $"{r.Die1} + {r.Die2}")} and used their Hustler reroll ({RerollCost(r.Cost)}).",
             TableTalk t => $"{Name(t.SpeakerId)}: \u201C{t.Text}\u201D",
             VoteDealMade v => $"{Name(v.Deal.ToId)} took ${v.Deal.Amount} from {Name(v.Deal.FromId)} to vote {v.Deal.Choice.ToString().ToUpperInvariant()}.",
             VoteDealDeclined v => $"{Name(v.Deal.ToId)} turned down ${v.Deal.Amount} from {Name(v.Deal.FromId)} to vote {v.Deal.Choice.ToString().ToUpperInvariant()}.",
@@ -165,6 +165,10 @@ public static class EventDescriber
     }
 
     /// <summary>"Ann played Audit against Bo." with the details that matter for each card.</summary>
+    /// <summary>"once per lap", plus the Momentum it cost (decision #167).</summary>
+    private static string RerollCost(int cost) =>
+        cost > 0 ? $"once per lap, {cost} Momentum token{(cost == 1 ? "" : "s")}" : "once per lap";
+
     private static string DescribePlay(CardPlayed c, PlayerView view, GameContent content)
     {
         CardDefinition card = content.Card(c.CardId);

@@ -33,8 +33,8 @@ public class OrdinanceTests
         Assert.Equal(14, Content.Ordinances.Count);
         Assert.Equal(17, Content.Ordinances.Sum(o => o.Copies));
         Assert.Equal(17, new TestGame().State.OrdinanceDeck.Count);
-        Assert.Equal(3, Content.Ordinance("rezone-up").Copies);
-        Assert.Equal(2, Content.Ordinance("downzone").Copies);
+        Assert.Equal(4, Content.Ordinance("rezone-up").Copies); // decision #167
+        Assert.Equal(1, Content.Ordinance("downzone").Copies);
     }
 
     [Fact]

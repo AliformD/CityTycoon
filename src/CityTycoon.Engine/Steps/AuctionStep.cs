@@ -102,7 +102,8 @@ public sealed class AuctionStep : Step
                 MaxDownPaymentBid: MaxDownPaymentBidFor(ctx, id),
                 // Taking a loan is the only other thing you can do mid-auction (Section 8.4).
                 Management: ManagementOptions.TakeLoan,
-                MustBid: id == MustBidId)));
+                MustBid: id == MustBidId,
+                PayInFullReason: PayInFullReason(ctx))));
         }
 
         Resolve(ctx);
@@ -222,9 +223,24 @@ public sealed class AuctionStep : Step
     /// Open auctions are paid in full too, unless the house rule allows down payments there (decision #163),
     /// so only cash and loans count when someone is racing to finish a color group.
     /// </summary>
-    private bool AllowsDownPayment(EngineContext ctx) => Kind != AuctionKind.Forced && Kind != AuctionKind.FixedPrice
-        && (!Open || ctx.Rules.OpenAuctionDownPayments)
-        && (Open || Kind != AuctionKind.Normal || ctx.Rules.LastPieceDownPayments || !IsLastPiece(ctx, PropertyId));
+    private bool AllowsDownPayment(EngineContext ctx) => PayInFullReason(ctx) == null;
+
+    /// <summary>
+    /// Why this auction takes no down payments, in words for the screen, or null if it takes them.
+    /// The screen shows this sentence instead of working the rule out itself.
+    /// </summary>
+    private string? PayInFullReason(EngineContext ctx)
+    {
+        if (Kind == AuctionKind.Forced)
+            return "A Hostile Takeover auction is pay in full: the money goes straight to the owner.";
+        if (Kind == AuctionKind.FixedPrice)
+            return "Buying at the listed price is pay in full.";
+        if (Open)
+            return ctx.Rules.OpenAuctionDownPayments ? null : "Open auctions are pay in full: no down payments.";
+        if (Kind == AuctionKind.Normal && !ctx.Rules.LastPieceDownPayments && IsLastPiece(ctx, PropertyId))
+            return "This is the last unsold piece of its set, so it's pay in full: no down payments.";
+        return null;
+    }
 
     /// <summary>
     /// Can a forced auction be held on this property (Section 8.6)? It must be
@@ -453,7 +469,8 @@ public sealed class AuctionStep : Step
                 MaxDownPaymentBid: MaxDownPaymentBidFor(ctx, id),
                 Management: ManagementOptions.TakeLoan,
                 OpenAuction: true, HighBidderId: HighBidderId, HighBid: HighBid,
-                Bidders: Bidders.ToList(), DroppedOut: Bidders.Where(Out.Contains).ToList()));
+                Bidders: Bidders.ToList(), DroppedOut: Bidders.Where(Out.Contains).ToList(),
+                PayInFullReason: PayInFullReason(ctx)));
         }
     }
 

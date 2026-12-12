@@ -51,7 +51,7 @@ public sealed class GameStep : Step
 
                 // A Regular City Council session at the end of every Nth round (Section 11.1), unless
                 // this is the last round of a Timed game, where nothing would be left for it to change.
-                bool lastRound = state.Settings.Mode == GameMode.Timed && state.Round >= state.Settings.MaxRounds;
+                bool lastRound = IsLastRound(ctx);
                 if (!lastRound && state.Round % ctx.Rules.CouncilEveryNRounds == 0)
                 {
                     ctx.Push(new CouncilStep());
@@ -64,12 +64,27 @@ public sealed class GameStep : Step
                 EndGame(ctx, $"The {state.Settings.MaxRounds}-round limit was reached.");
                 return StepResult.Done;
             }
+            if (IsClassicLimit(ctx))
+            {
+                // A safety net (decision #168): two players can hold pieces of each other's color groups,
+                // never trade and never go broke, so a Classic game could otherwise go on forever.
+                EndGame(ctx, $"The Classic game reached its {ctx.Rules.ClassicRoundLimit}-round safety limit, so the highest net worth wins.");
+                return StepResult.Done;
+            }
             state.Round++;
         }
 
         state.ActivePlayerIndex = next;
         return StartTurn(ctx);
     }
+
+    /// <summary>True in the round a game will end after: the last round of a Timed game, or a Classic game's safety limit.</summary>
+    private static bool IsLastRound(EngineContext ctx) =>
+        (ctx.State.Settings.Mode == GameMode.Timed && ctx.State.Round >= ctx.State.Settings.MaxRounds) || IsClassicLimit(ctx);
+
+    /// <summary>True when a Classic game has reached its round limit (0 in rules.json means no limit).</summary>
+    private static bool IsClassicLimit(EngineContext ctx) =>
+        ctx.State.Settings.Mode == GameMode.Classic && ctx.Rules.ClassicRoundLimit > 0 && ctx.State.Round >= ctx.Rules.ClassicRoundLimit;
 
     private static StepResult StartTurn(EngineContext ctx)
     {

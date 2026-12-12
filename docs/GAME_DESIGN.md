@@ -779,7 +779,7 @@ You're bankrupt if you owe more than you can raise by selling every building, mo
 
 | Mode | How it ends |
 | --- | --- |
-| **Classic** | Play until only one player isn't bankrupt. |
+| **Classic** | Play until only one player isn't bankrupt, or until the end of round 150 (a safety limit, decision #168), when the game is scored like a Timed game. |
 | **Timed** (recommended, default) | Play a set number of rounds (default 40, adjustable when you start a game; 30 to 45 suits a 90-minute game). After the last round's end-of-round checks, the game is scored. If only one player is left before that, they win. |
 
 ### 16.2 Catch-up mechanics
@@ -860,6 +860,7 @@ Every value below must live in one config file that loads at startup. The rules 
 | `mallPrices` / `mallSellPrice` | [50, 100, 150] / 50 | 15.3 |
 | `handLimit` | 3 | 15.4 |
 | `timedModeDefaultRounds` | 40 | 16.1 |
+| `classicRoundLimit` (0 = no limit) | 150 | 16.1 |
 | Character, perk, tile, card and ordinance numbers | as listed | 5, 12, 13, 15 |
 
 Perk, character, tile, card, and ordinance numbers live in their own content files (Section 21), next to the definitions they belong to.

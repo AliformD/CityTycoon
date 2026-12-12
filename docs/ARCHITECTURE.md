@@ -235,6 +235,12 @@ A bot answers a question instantly. A person can't: they have to read the screen
 
 Because the engine only ever sees "a controller answered", bots, people on this screen, and (later) people online all work the same way.
 
+If the engine refuses an answer, `GameHost` treats bots and people differently. A bot that sends an illegal answer has a bug, so the game stops with an error. A controller that is also an `IAnswerRefusals` (the human one) is told the reason instead, the page shows it above the question, and the same question is asked again. If the game does stop with an error, the page offers "Load last autosave". Quitting (or starting another game) cancels any question still waiting for a click, so the old game's loop ends instead of waiting in memory.
+
+Screens don't work rules out for themselves: when they need a fact the engine knows, it comes on the question (`PendingDecision.PayInFullReason`, `PendingDecision.Why` for a counter-offer's reason) or in the view (`PlayerView.FrozenDistricts`, each player's `InsuredMarkerCost`).
+
+A save file (`Services/SaveGame.cs`) holds the whole game state, secrets included, plus each bot's notebook and where its random number generator had got to (`EasyBot.RandomPosition`), so a loaded game plays on exactly as it would have. `SavedGame.CurrentVersion` goes up when saves change; an older save whose game can't be read says so plainly. `tests/CityTycoon.Web.Tests` tests these save files.
+
 ### Keeping the shared screen fair
 
 On one shared screen, the board and log are drawn from a **spectator view**: the same `PlayerView` a player gets, but for nobody in particular, so it holds no secrets. The auction panel uses the bidding player's own view. In Hidden mode with two or more humans, the pass-the-device screen covers everything until the right person taps "show me". Since Phase 5 every question can show that person's secret cards, so the pass screen appears whenever the next question is for a different person.

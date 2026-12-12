@@ -886,3 +886,16 @@ button.primary small { color: inherit; }
 @keyframes token-pop { from { transform: scale(1.8); } }
 @keyframes space-flash { 0%, 60% { box-shadow: 0 0 0 4px var(--flash), 0 0 14px var(--flash); } 100% { box-shadow: inset 0 -3px 0 var(--space-shadow); } }
 @keyframes pop-float { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-32px); } }
+
+/* ---------- Property card rent table as a row of little lots (Toy Town) ---------- */
+.rent-ladder-title { font-weight: 700; margin: 0.5rem 0.75rem 0.2rem; }
+.rent-ladder { list-style: none; margin: 0 0.6rem 0.5rem; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.rent-ladder li {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px;
+    background: var(--panel); border-radius: 10px; padding: 2px 1px 5px; box-shadow: inset 0 -3px 0 var(--edge);
+    font-size: 0.72rem; line-height: 1.1;
+}
+.rent-ladder .lot-art { width: 100%; height: auto; aspect-ratio: 1; }
+.rent-ladder .level-name { font-weight: 700; min-height: 2.2em; display: flex; align-items: center; }
+.rent-ladder strong { font-family: var(--display); font-size: 0.95rem; font-weight: 800; }
+.rent-ladder li.current { background: var(--highlight); color: #2A2438; box-shadow: inset 0 -3px 0 var(--highlight-edge); }

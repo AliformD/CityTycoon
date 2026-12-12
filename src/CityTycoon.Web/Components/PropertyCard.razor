@@ -64,16 +64,31 @@
             </tbody>
         </table>
     }
+    @if (def.Type == PropertyType.Color)
+    {
+        @* Toy Town: the rent table as a row of little lots, from an empty lot up to a skyscraper, with the rent under each. *@
+        string[] labels = ["Empty lot", "1 house", "2 houses", "3 houses", "4 houses", "Hotel", "Skyscraper"];
+        <p class="rent-ladder-title">@(Breakdown != null && owned?.OwnerId != null ? "Full rent table" : "Rent table")</p>
+        <ol class="rent-ladder">
+            @for (int level = 0; level < labels.Length; level++)
+            {
+                bool isNow = owned?.Level == level && owned.OwnerId != null;
+                <li class="@(isNow ? "current" : "")">
+                    <LotArt Color="@group!.Color" Level="level" />
+                    <span class="level-name">@labels[level]@(isNow ? " (now)" : "")</span>
+                    <strong>@UiHelpers.Money(level == 0 ? def.Rents![0] * Content.Rules.BareLotRentMultiplier : def.Rents![level])</strong>
+                </li>
+            }
+        </ol>
+    }
     <table class="rents">
-        <caption>@(Breakdown != null && owned?.OwnerId != null ? "Full rent table" : "Rent table")</caption>
+        @if (def.Type != PropertyType.Color)
+        {
+            <caption>@(Breakdown != null && owned?.OwnerId != null ? "Full rent table" : "Rent table")</caption>
+        }
         <tbody>
             @if (def.Type == PropertyType.Color)
             {
-                string[] labels = ["Base rent", "1 house", "2 houses", "3 houses", "4 houses", "Hotel", "Skyscraper"];
-                for (int level = 0; level < labels.Length; level++)
-                {
-                    <tr class="@(owned?.Level == level && owned.OwnerId != null ? "current" : "")"><th scope="row">@labels[level]</th><td>@UiHelpers.Money(level == 0 ? def.Rents![0] * Content.Rules.BareLotRentMultiplier : def.Rents![level])</td></tr>
-                }
                 <tr><th scope="row">Whole group, no buildings</th><td>@UiHelpers.Money(def.Rents![0] * Content.Rules.BareLotRentMultiplier * 2)</td></tr>
                 <tr><th scope="row">Cost per building level</th><td>@UiHelpers.Money(def.HouseCost)</td></tr>
                 @if (owned != null && owned.OwnerId != null && owned.Level < Content.Rules.SkyscraperLevel && owned.NextLevelCost != CityTycoon.Engine.Rules.BuildingRules.LevelCost(Content, def, owned.Level + 1))

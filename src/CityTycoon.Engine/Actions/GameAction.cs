@@ -398,6 +398,9 @@ public enum DecisionKind
 /// <param name="FreeChip">At the Casino: the free chip the house puts on this hand.</param>
 /// <param name="Stake">At the Casino: the player's own money on this hand (for Dice Poker rerolls).</param>
 /// <param name="MustBid">For a silent auction: true if this player can't pass (they started it with Hostile Takeover, decision #166).</param>
+/// <param name="PayInFullReason">For an auction: why this auction takes no down payments, or null if down payments are allowed.
+/// The screen shows this instead of working the rule out itself.</param>
+/// <param name="Why">For a trade counter-offer: what the player who countered said about it (bots explain themselves), or null.</param>
 public sealed record PendingDecision(
     int PlayerId,
     DecisionKind Kind,
@@ -432,4 +435,6 @@ public sealed record PendingDecision(
     VoteDeal? Deal = null,
     int FreeChip = 0,
     int Stake = 0,
-    bool MustBid = false);
+    bool MustBid = false,
+    string? PayInFullReason = null,
+    string? Why = null);

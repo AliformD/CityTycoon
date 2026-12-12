@@ -271,6 +271,9 @@ On one shared screen, the board and log are drawn from a **spectator view**: the
 
 ## The look (Web)
 
+- The look is "Toy Town" (2026-12-12, mockups: https://claude.ai/artifact/51jJhczVpc66z9Gw9Lfc3R): a wooden toy board under a blue sky, chunky and blocky, with no outlines. Buttons, panels and cards are "plastic pieces": an inset shadow along the bottom edge (`--edge`, `--btn-edge`) plus a soft drop shadow (`--drop`). Titles use Baloo 2; body text stays in the reader's font.
+- Each street on the board is a little 3D lot drawn by `Components/LotArt.razor` (group color plate, grass, a building that grows with the level, a flag in the owner's color). Other squares show their `Icon`. The picture sits on the side that faces the middle, and pieces stand on it so names stay readable (`.space .art`, `--art`).
+- `Components/CityScene.razor` draws the toy city in the middle of the board (behind notices and decisions) and on the menu.
 - All colors are CSS variables at the top of `app.css`. Night redefines them under `html[data-theme="night"]`, and again for "Match my device" on a dark device. `ct.applySettings` sets `data-theme` from Settings > Look.
 - `Components/Icon.razor` draws every picture as inline SVG by name (`dice`, `coin`, `jail`...). Add a new picture as a new `case` there.
 - The board size is one variable, `--cell` (one square). It is worked out from the window size, so the whole board fits on screen.

@@ -1,0 +1,66 @@
+@* A street drawn as a little 3D toy lot (the "Toy Town" look): a plate in the color group's color with grass on top,
+   and a building that grows with the building level: 1 to 4 houses, then a hotel, then a skyscraper.
+   An owned lot has a flag in the owner's color. It is only a picture: the space's label says all of this in words. *@
+<svg class="lot-art @(Mortgaged ? "mortgaged-lot" : "")" viewBox="2 -8 56 56" aria-hidden="true" focusable="false">
+    <path d="M4 30 L30 18 L56 30 L30 42 Z" fill="@Color" />
+    <path d="M4 30 L30 42 V46 L4 34 Z" fill="rgba(0,0,0,0.2)" />
+    <path d="M56 30 L30 42 V46 L56 34 Z" fill="rgba(0,0,0,0.32)" />
+    <path d="M10 30 L30 21 L50 30 L30 39 Z" class="grass" />
+    @if (Level == 0)
+    {
+        @* An empty lot gets a little tree. *@
+        <rect x="28.5" y="20" width="3" height="10" fill="#8B5E34" />
+        <circle cx="30" cy="18" r="7" class="tree" />
+    }
+    @foreach (var b in Buildings())
+    {
+        <path d="@b.Left" class="wall" />
+        <path d="@b.Right" class="wall-dark" />
+        <path d="@b.Roof" fill="@b.RoofColor" />
+    }
+    @if (OwnerColor != null)
+    {
+        <path d="M50 32 V6" stroke="#2A2438" stroke-width="1.8" />
+        <path d="M50 6 L60 10 L50 14 Z" fill="@OwnerColor" />
+    }
+</svg>
+
+@code {
+    /// <summary>The color group's color.</summary>
+    [Parameter, EditorRequired] public string Color { get; set; } = "#999";
+
+    /// <summary>0 = empty lot, 1 to 4 = houses, 5 = hotel, 6 = skyscraper.</summary>
+    [Parameter] public int Level { get; set; }
+
+    /// <summary>The owner's player color, or null if the bank owns it.</summary>
+    [Parameter] public string? OwnerColor { get; set; }
+
+    [Parameter] public bool Mortgaged { get; set; }
+
+    private record Block(string Left, string Right, string Roof, string RoofColor);
+
+    /// <summary>
+    /// One box seen from the corner: x and y are the bottom front corner, w is half its width, h its height.
+    /// Left and right are the two walls, roof is the top.
+    /// </summary>
+    private static Block Box(double x, double y, double w, double h, string roof)
+    {
+        string N(double v) => v.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        double half = w / 2;
+        return new Block(
+            $"M{N(x - w)} {N(y)} L{N(x)} {N(y + half)} V{N(y + half - h)} L{N(x - w)} {N(y - h)} Z",
+            $"M{N(x)} {N(y + half)} L{N(x + w)} {N(y)} V{N(y - h)} L{N(x)} {N(y + half - h)} Z",
+            $"M{N(x - w)} {N(y - h)} L{N(x)} {N(y - h - half)} L{N(x + w)} {N(y - h)} L{N(x)} {N(y + half - h)} Z",
+            roof);
+    }
+
+    private static readonly (double X, double Y)[] HouseSpots = [(22, 27), (38, 27), (22, 35), (38, 35)];
+
+    private IEnumerable<Block> Buildings() => Level switch
+    {
+        <= 0 => [],
+        <= 4 => HouseSpots.Take(Level).Select(s => Box(s.X, s.Y, 6, 8, "#E8553A")),
+        5 => [Box(30, 32, 12, 22, "#FFD23F")],
+        _ => [Box(30, 32, 9, 34, "#8338EC")],
+    };
+}

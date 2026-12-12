@@ -1,31 +1,48 @@
-/* City Tycoon styles: the "Sunny Street" look. Bright, chunky and rounded, with thick outlines and a drop shadow
-   under everything you can press. Clear text first (Section 24): body text stays in the reading font the player
-   picked in Settings; the rounded display font (Fredoka) is only for titles and big numbers.
+/* City Tycoon styles: the "Toy Town" look. A wooden toy board under a blue sky: chunky, rounded and blocky,
+   with no outlines. Things you can press look like plastic game pieces: a darker edge along the bottom and a soft drop
+   shadow. Streets are little 3D lots (Components/LotArt.razor) whose building grows as you build.
+   Clear text first (Section 24): body text stays in the reading font the player picked in Settings; the rounded display
+   font (Baloo 2) is only for titles and big numbers.
 
-   Colors live in the variables below. Day is the default; Night is the same look in dark colors.
+   Colors live in the variables below. Day is the default; Night is the same toy town after dark.
    Settings > Look picks one, or "Match my device" follows the computer's light or dark setting (html[data-theme]). */
 
 :root {
-    --bg: #FFF4E0;
-    --panel: #FFFFFF;
-    --panel-2: #FFF9EF;
-    --text: #2B2D42;
-    --muted: #5E6274;
-    --outline: #2B2D42;
-    --shadow: #E6D7BA;
-    --soft-line: #E6D7BA;
-    --accent: #E8553A;
-    --primary: #0F8F80;
+    --bg: #7EC8F2;
+    --bg-text: #16324F;
+    --title: #FFFFFF;
+    --title-shadow: #2F6FB0;
+    --panel: #FFF8EC;
+    --panel-2: #FFFFFF;
+    --text: #2A2438;
+    --muted: #6B5B4A;
+    --outline: #2A2438;
+    --shadow: #E8D6B8;
+    --drop: rgba(22, 50, 79, 0.3);
+    --edge: rgba(42, 36, 56, 0.16);
+    --soft-line: #E8D6B8;
+    --accent: #FF6B4A;
+    --accent-edge: #C9472E;
+    --primary: #0FA37F;
+    --primary-edge: #0A7A5F;
     --primary-text: #FFFFFF;
     --highlight: #FFD23F;
+    --highlight-edge: #D9A916;
     --good: #0F8A66;
     --bad: #D2452A;
     --error: #B3261E;
-    --board: #7DD3B0;
-    --board-shadow: #4FAF88;
-    --board-center: #E9FBF2;
-    --space-bg: #FFFFFF;
-    --space-shadow: rgba(43, 45, 66, 0.18);
+    --board: #C98B4E;
+    --board-shadow: #9C6530;
+    --board-center: #9EDB7E;
+    --grass: #8BD46E;
+    --tree: #3FA34D;
+    --road: #4A4E69;
+    --road-line: #FFFFFF;
+    --wall: #FFFFFF;
+    --wall-dark: #D3CBE0;
+    --window: #FFF4C2;
+    --space-bg: #F7E9D2;
+    --space-shadow: #E0C9A4;
     --go-bg: #FFE3DB;
     --jail-bg: #FFF1C2;
     --park-bg: #D1FAE5;
@@ -38,79 +55,111 @@
     --chip-bad-text: #9C2A12;
     --chip-bg: #F3ECDD;
     --font: "Atkinson Hyperlegible", Verdana, sans-serif;
-    --display: "Fredoka", var(--font);
+    --display: "Baloo 2", var(--font);
     /* The size of one board square. It grows with the window, so the board is as big as the screen allows. */
     --cell: clamp(34px, min(calc((100vh - 8rem) / 14.6), calc((100vw - 30rem) / 14.6)), 84px);
     color-scheme: light;
 }
 
-/* Night: the same look in dark colors. Written twice: once for "Night" and once for "Match my device" on a dark device. */
+/* Night: the same toy town after dark. Written twice: once for "Night" and once for "Match my device" on a dark device. */
 :root[data-theme="night"] {
-    --bg: #141A2E;
-    --panel: #1E2640;
-    --panel-2: #232C4A;
-    --text: #EEF2FF;
-    --muted: #AEB8D3;
-    --outline: #4A5682;
-    --shadow: #0A0E1A;
-    --soft-line: #323D62;
-    --accent: #FF7A5C;
+    --bg: #1B2A4A;
+    --bg-text: #D6E2FF;
+    --title: #FFFFFF;
+    --title-shadow: #0B1328;
+    --panel: #2A2F4F;
+    --panel-2: #353B60;
+    --text: #F3EEFF;
+    --muted: #C3BCD9;
+    --outline: #9C95C8;
+    --shadow: #1C2038;
+    --drop: rgba(0, 0, 0, 0.4);
+    --edge: rgba(0, 0, 0, 0.3);
+    --soft-line: #444A78;
+    --accent: #FF8E73;
+    --accent-edge: #B8543E;
     --primary: #2DD4BF;
+    --primary-edge: #13897A;
     --primary-text: #062A26;
+    --highlight: #FFD23F;
+    --highlight-edge: #B88B10;
     --good: #4ADE80;
     --bad: #FB7185;
     --error: #FF8A80;
-    --board: #2A3557;
-    --board-shadow: #0A0E1A;
-    --board-center: #182036;
-    --space-bg: #26304F;
-    --space-shadow: rgba(0, 0, 0, 0.45);
-    --go-bg: #4A2A2A;
-    --jail-bg: #463C1C;
-    --park-bg: #1C4034;
-    --gotojail-bg: #2C3363;
-    --tile-bg: #1F3B36;
-    --mortgage: #3A4466;
+    --board: #6B4A2E;
+    --board-shadow: #3F2A18;
+    --board-center: #2F5A3A;
+    --grass: #3E7A45;
+    --tree: #23552B;
+    --road: #23253A;
+    --road-line: #8E92B5;
+    --wall: #C9C3DE;
+    --wall-dark: #9089B0;
+    --window: #FFD86B;
+    --space-bg: #3A3556;
+    --space-shadow: #24213A;
+    --go-bg: #5A3434;
+    --jail-bg: #54482A;
+    --park-bg: #22503F;
+    --gotojail-bg: #33397A;
+    --tile-bg: #234640;
+    --mortgage: #4A5070;
     --chip-good-bg: #173D2E;
     --chip-good-text: #A7F3D0;
     --chip-bad-bg: #4A1F24;
     --chip-bad-text: #FECACA;
-    --chip-bg: #2A3456;
+    --chip-bg: #353B60;
     color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="day"]):not([data-theme="night"]) {
-        --bg: #141A2E;
-        --panel: #1E2640;
-        --panel-2: #232C4A;
-        --text: #EEF2FF;
-        --muted: #AEB8D3;
-        --outline: #4A5682;
-        --shadow: #0A0E1A;
-        --soft-line: #323D62;
-        --accent: #FF7A5C;
+        --bg: #1B2A4A;
+        --bg-text: #D6E2FF;
+        --title: #FFFFFF;
+        --title-shadow: #0B1328;
+        --panel: #2A2F4F;
+        --panel-2: #353B60;
+        --text: #F3EEFF;
+        --muted: #C3BCD9;
+        --outline: #9C95C8;
+        --shadow: #1C2038;
+        --drop: rgba(0, 0, 0, 0.4);
+        --edge: rgba(0, 0, 0, 0.3);
+        --soft-line: #444A78;
+        --accent: #FF8E73;
+        --accent-edge: #B8543E;
         --primary: #2DD4BF;
+        --primary-edge: #13897A;
         --primary-text: #062A26;
+        --highlight: #FFD23F;
+        --highlight-edge: #B88B10;
         --good: #4ADE80;
         --bad: #FB7185;
         --error: #FF8A80;
-        --board: #2A3557;
-        --board-shadow: #0A0E1A;
-        --board-center: #182036;
-        --space-bg: #26304F;
-        --space-shadow: rgba(0, 0, 0, 0.45);
-        --go-bg: #4A2A2A;
-        --jail-bg: #463C1C;
-        --park-bg: #1C4034;
-        --gotojail-bg: #2C3363;
-        --tile-bg: #1F3B36;
-        --mortgage: #3A4466;
+        --board: #6B4A2E;
+        --board-shadow: #3F2A18;
+        --board-center: #2F5A3A;
+        --grass: #3E7A45;
+        --tree: #23552B;
+        --road: #23253A;
+        --road-line: #8E92B5;
+        --wall: #C9C3DE;
+        --wall-dark: #9089B0;
+        --window: #FFD86B;
+        --space-bg: #3A3556;
+        --space-shadow: #24213A;
+        --go-bg: #5A3434;
+        --jail-bg: #54482A;
+        --park-bg: #22503F;
+        --gotojail-bg: #33397A;
+        --tile-bg: #234640;
+        --mortgage: #4A5070;
         --chip-good-bg: #173D2E;
         --chip-good-text: #A7F3D0;
         --chip-bad-bg: #4A1F24;
         --chip-bad-text: #FECACA;
-        --chip-bg: #2A3456;
+        --chip-bg: #353B60;
         color-scheme: dark;
     }
 }
@@ -126,7 +175,7 @@ html, body {
     line-height: var(--line-spacing, 1.5);
 }
 
-h1, h2, h3 { line-height: 1.2; font-family: var(--display); font-weight: 600; }
+h1, h2, h3 { line-height: 1.15; font-family: var(--display); font-weight: 800; }
 /* The page focuses its title when it opens (for screen readers); no need to draw a box around it. */
 h1:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: none; }
 a { color: var(--accent); font-weight: 700; }
@@ -137,39 +186,41 @@ a { color: var(--accent); font-weight: 700; }
 
 button, input, select { font: inherit; color: inherit; }
 
+/* Buttons look like plastic toy pieces: a darker edge along the bottom (inset shadow) and a soft drop shadow, no outline.
+   Pressing one pushes it down. --btn-edge is the color of that bottom edge. */
 button {
     cursor: pointer;
-    border: 2.5px solid var(--outline);
-    background: var(--panel);
+    border: 0;
+    background: var(--panel-2);
     color: var(--text);
     border-radius: 14px;
-    padding: 0.4rem 0.9rem;
+    padding: 0.45rem 0.95rem 0.55rem;
     font-weight: 700;
-    box-shadow: 0 3px 0 var(--outline);
+    --btn-edge: var(--edge);
+    box-shadow: inset 0 -4px 0 var(--btn-edge), 0 3px 0 var(--drop);
     transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
-button:hover:not(:disabled) { background: var(--panel-2); }
-button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--outline); }
+button:hover:not(:disabled) { filter: brightness(1.04); }
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--btn-edge), 0 1px 0 var(--drop); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-button.big { font-size: 1.08rem; padding: 0.65rem 1.2rem; min-height: 48px; }
-button.small { font-size: 0.9rem; padding: 0.2rem 0.75rem; border-radius: 999px; border-width: 2px; box-shadow: 0 2px 0 var(--outline); }
-button.primary { background: var(--primary); color: var(--primary-text); }
-button.primary:hover:not(:disabled) { background: var(--primary); filter: brightness(1.08); }
-button.danger { color: var(--bad); border-color: var(--bad); box-shadow: 0 3px 0 var(--bad); }
+button.big { font-family: var(--display); font-size: 1.2rem; font-weight: 800; padding: 0.55rem 1.3rem 0.7rem; min-height: 50px; border-radius: 16px; --btn-edge: rgba(0, 0, 0, 0.2); box-shadow: inset 0 -5px 0 var(--btn-edge), 0 4px 0 var(--drop); }
+button.small { font-size: 0.9rem; padding: 0.2rem 0.75rem 0.3rem; border-radius: 12px; box-shadow: inset 0 -3px 0 var(--btn-edge), 0 2px 0 var(--drop); }
+button.primary { background: var(--primary); color: var(--primary-text); --btn-edge: var(--primary-edge); }
+button.danger { background: var(--accent); color: #fff; --btn-edge: var(--accent-edge); }
 button.ghost { background: transparent; box-shadow: none; }
 
 /* Round "pill" buttons in the top bar and on the menu. */
 .pill {
     display: inline-flex; align-items: center; gap: 0.45rem;
-    min-height: 44px; padding: 0 1rem;
-    border: 0; border-radius: 999px;
-    background: var(--panel); color: var(--text);
-    box-shadow: 0 3px 0 var(--shadow);
-    font-weight: 700; text-decoration: none; cursor: pointer;
+    min-height: 44px; padding: 0 1rem 3px;
+    border: 0; border-radius: 14px;
+    background: var(--panel-2); color: var(--text);
+    box-shadow: inset 0 -4px 0 var(--edge), 0 3px 0 var(--drop);
+    font-family: var(--display); font-size: 1.02rem; font-weight: 700; text-decoration: none; cursor: pointer;
 }
-.pill:hover { background: var(--panel-2); }
-.pill:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+.pill:hover { filter: brightness(1.04); }
+.pill:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--edge), 0 1px 0 var(--drop); }
 .pill.icon-only { padding: 0 0.8rem; }
 .pill[aria-pressed="false"] { color: var(--muted); }
 .file-pill:focus-within { outline: 3px solid var(--highlight); outline-offset: 2px; }
@@ -178,7 +229,7 @@ button.ghost { background: transparent; box-shadow: none; }
 :focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
 
 input, select {
-    border: 2px solid var(--outline);
+    border: 2px solid var(--soft-line);
     border-radius: 10px;
     padding: 0.3rem 0.5rem;
     background: var(--panel);
@@ -207,44 +258,58 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
     padding: 0.25rem 0.75rem; border-radius: 999px;
     background: var(--chip-bg); color: var(--text);
     font-size: 0.85rem; font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--edge);
 }
 .chip.good { background: var(--chip-good-bg); color: var(--chip-good-text); }
 .chip.bad { background: var(--chip-bad-bg); color: var(--chip-bad-text); }
 
-/* Panels: white rounded cards that sit on a soft shadow. */
+/* Panels: cream toy trays with a thick bottom edge, sitting on a soft shadow. */
 .panel, .city, .detail, .player-card, .settings-panel, .end-screen, .saved-game {
     background: var(--panel);
-    border-radius: 20px;
-    box-shadow: 0 4px 0 var(--shadow);
-    padding: 0.8rem 1rem;
+    border-radius: 22px;
+    box-shadow: inset 0 -6px 0 var(--shadow), 0 6px 0 var(--drop);
+    padding: 0.8rem 1rem 1rem;
 }
 .panel h2 { font-size: 1.25rem; margin: 0 0 0.4rem; }
 
 /* ---------- Brand ---------- */
 
 .brand { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 1.7rem; }
+/* The logo: a little coral toy block (drawn here, so every page that shows the logo gets it). */
 .brand-mark {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 2.6rem; height: 2.6rem; border-radius: 50%;
-    background: var(--accent); color: #fff; flex: none;
+    display: inline-block; width: 2.4rem; height: 2.4rem; flex: none;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 28 L20 35 V14 L6 7 Z' fill='%23FF6B4A'/%3E%3Cpath d='M20 35 L34 28 V7 L20 14 Z' fill='%23C9472E'/%3E%3Cpath d='M6 7 L20 0 L34 7 L20 14 Z' fill='%23FF8E73'/%3E%3C/svg%3E");
 }
-.brand-mark .icon { width: 60%; height: 60%; }
-.brand-name { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
-.brand-name span { color: var(--accent); }
+.brand-mark .icon { display: none; }
+.brand-name { font-family: var(--display); font-weight: 800; letter-spacing: 0.01em; white-space: nowrap; color: var(--title); text-shadow: 0 3px 0 var(--title-shadow); }
+.brand-name span { color: inherit; }
 
 /* ---------- Menu and setup ---------- */
 
-.menu { max-width: 46rem; margin: 1.5rem auto 3rem; padding: 0 1rem; }
-.hero { text-align: center; margin: 1rem 0 1.25rem; }
-.hero .big-mark { width: 5rem; height: 5rem; box-shadow: 0 5px 0 var(--outline); border: 3px solid var(--outline); }
-.hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 0.4rem 0 0; }
-.tagline { color: var(--muted); font-size: 1.1rem; margin: 0.2rem 0 0; }
-.menu-actions { justify-content: center; margin: 1rem 0 1.25rem; }
+/* The menu: the title and a little toy city on the left, the New game tray on the right (stacked on small screens). */
+.menu {
+    max-width: 78rem; margin: 0 auto; padding: 1.5rem 1rem 3rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); gap: 1.5rem 2rem; align-items: start;
+}
+.menu-side { display: flex; flex-direction: column; gap: 0.6rem; min-height: min(80vh, 46rem); }
+.menu-scene { width: 100%; margin-top: auto; clip-path: inset(0 round 28px); }
+@media (max-width: 980px) {
+    .menu { grid-template-columns: minmax(0, 1fr); }
+    .menu-side { min-height: 0; }
+    .menu-scene { max-height: 14rem; }
+}
+.hero { margin: 1.5rem 0 0.5rem; }
+.hero h1 { font-size: clamp(3rem, 7vw, 5rem); line-height: 0.95; margin: 0; }
+.tagline { color: var(--bg-text); font-size: 1.15rem; margin: 0.6rem 0 0; max-width: 28rem; }
+.menu-actions { margin: 0.6rem 0 0.4rem; }
 .menu .setup h2, .saved-game h2 { margin-top: 0.2rem; font-size: 1.6rem; }
 .saved-game { border: 3px solid var(--primary); margin: 1rem 0; }
 .setup { margin-top: 1rem; }
-.setup fieldset { border: 2px solid var(--soft-line); border-radius: 16px; margin: 0 0 1rem; padding: 0.75rem 1rem; }
-.setup legend { font-family: var(--display); font-weight: 600; font-size: 1.1rem; padding: 0 0.4rem; }
+.setup { padding: 1.1rem 1.4rem 1.4rem; }
+.setup fieldset { border: 0; background: var(--panel-2); box-shadow: inset 0 -4px 0 var(--edge); border-radius: 16px; margin: 0 0 1rem; padding: 0.6rem 1rem 0.9rem; }
+.setup legend { float: left; width: 100%; margin-bottom: 0.3rem; }
+.setup legend + * { clear: both; }
+.setup legend { font-family: var(--display); font-weight: 800; font-size: 1.15rem; padding: 0; }
 .setup label { display: block; margin: 0.35rem 0; }
 .setup label.inline { display: inline-block; margin-left: 1.6rem; }
 .setup input[type=number] { width: 5rem; }
@@ -260,18 +325,18 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
     gap: 0.6rem 1rem; padding: 0.6rem 1rem;
 }
 .topbar-status, .topbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-.topbar .chip { background: var(--panel); box-shadow: 0 3px 0 var(--shadow); font-size: 0.95rem; padding: 0.45rem 0.9rem; }
+.topbar .chip { background: var(--panel-2); box-shadow: inset 0 -4px 0 var(--edge), 0 3px 0 var(--drop); font-family: var(--display); font-size: 1.02rem; padding: 0.35rem 0.9rem 0.5rem; border-radius: 14px; }
 /* On smaller screens the top bar buttons show only their pictures, so the bar stays one row and the board keeps its room. */
 @media (max-width: 1400px) {
     .topbar-actions .pill .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .topbar-actions .pill { padding: 0 0.8rem; }
     .topbar .brand { font-size: 1.45rem; }
 }
-.topbar .turn-chip { color: #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); }
+.topbar .turn-chip { color: #fff; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 3px 0 var(--drop); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); }
 
 /* A row of buttons where one is picked, like the animation speed. */
-.segmented { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--panel); box-shadow: 0 3px 0 var(--shadow); }
-.segmented button { border: 0; box-shadow: none; border-radius: 999px; padding: 0.3rem 0.9rem; background: transparent; color: var(--muted); min-height: 36px; }
+.segmented { display: inline-flex; gap: 2px; padding: 4px 4px 7px; border-radius: 14px; background: var(--panel-2); box-shadow: inset 0 -4px 0 var(--edge), 0 3px 0 var(--drop); }
+.segmented button { border: 0; box-shadow: none; border-radius: 10px; padding: 0.3rem 0.9rem; background: transparent; color: var(--muted); min-height: 36px; }
 .segmented button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
 /* ---------- Game layout ---------- */
@@ -298,10 +363,10 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
     grid-template-columns: calc(var(--cell) * 1.6) repeat(11, var(--cell)) calc(var(--cell) * 1.6);
     grid-template-rows: calc(var(--cell) * 1.6) repeat(11, var(--cell)) calc(var(--cell) * 1.6);
     gap: 3px;
-    padding: 8px;
+    padding: 9px 9px 13px;
     background: var(--board);
-    border-radius: 24px;
-    box-shadow: 0 6px 0 var(--board-shadow);
+    border-radius: 26px;
+    box-shadow: inset 0 -7px 0 var(--board-shadow), 0 8px 0 var(--drop);
     flex: none;
 }
 
@@ -312,8 +377,8 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
     border-radius: 8px;
     background: var(--space-bg);
     color: var(--text);
-    box-shadow: 0 2px 0 var(--space-shadow);
-    padding: 3px;
+    box-shadow: inset 0 -3px 0 var(--space-shadow);
+    padding: 2px 2px 4px;
     font-size: clamp(8px, calc(var(--cell) * 0.165), 13px);
     font-weight: 700;
     line-height: 1.05;
@@ -326,30 +391,33 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
     text-align: center;
     transition: none;
 }
-.space:hover { background: var(--panel-2); transform: translateY(-1px); }
-.space:active { transform: none; box-shadow: 0 2px 0 var(--space-shadow); }
+.space:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.space:active { transform: none; box-shadow: inset 0 -3px 0 var(--space-shadow); }
 
-/* The color band always faces the middle of the board. */
-.space .band {
-    position: absolute;
-    display: flex; align-items: center; justify-content: center; gap: 2px;
-    color: #fff; font-weight: 700; font-size: 0.9em;
-    text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
-}
-.space.side-bottom .band { top: 0; left: 0; right: 0; height: calc(var(--cell) * 0.42); }
-.space.side-top .band { bottom: 0; left: 0; right: 0; height: calc(var(--cell) * 0.42); }
-.space.side-left .band { top: 0; bottom: 0; right: 0; width: calc(var(--cell) * 0.42); flex-direction: column; }
-.space.side-right .band { top: 0; bottom: 0; left: 0; width: calc(var(--cell) * 0.42); flex-direction: column; }
-.space.side-bottom { padding-top: calc(var(--cell) * 0.46); }
-.space.side-top { padding-bottom: calc(var(--cell) * 0.46); }
-.space.side-left { padding-right: calc(var(--cell) * 0.46); }
-.space.side-right { padding-left: calc(var(--cell) * 0.46); }
-
-/* Buildings on the band: little white houses, then a hotel (H) or skyscraper (S) block. */
-.space .house { width: calc(var(--cell) * 0.13); height: calc(var(--cell) * 0.13); background: #fff; border: 1px solid rgba(0, 0, 0, 0.45); border-radius: 2px 2px 1px 1px; }
-.space .hotel { background: #fff; color: #D62828; border: 1px solid rgba(0, 0, 0, 0.45); border-radius: 3px; padding: 0 3px; font-size: 0.95em; text-shadow: none; line-height: 1.2; }
-.space .hotel.tower { background: #2B2D42; color: #fff; }
-.space .boost-x2 { font-size: 0.85em; }
+/* The picture (a 3D lot, or an icon) always sits on the side that faces the middle of the board, like a color band would.
+   Pieces stand on the picture, so the street name below it stays readable. */
+.space { --art: calc(var(--cell) * 0.8); }
+.space .art { position: relative; flex: none; display: flex; align-items: center; justify-content: center; }
+.space.side-bottom .art, .space.side-top .art { width: 100%; height: var(--art); }
+.space.side-left .art, .space.side-right .art { height: 100%; width: var(--art); }
+.space.side-top { flex-direction: column-reverse; }
+/* Side squares are wide and short: picture on the inner side, name and price stacked next to it. */
+.space.side-left, .space.side-right { display: grid; grid-template-rows: minmax(0, 1fr) auto; align-content: center; column-gap: 1px; }
+.space.side-left { grid-template-columns: minmax(0, 1fr) var(--art); }
+.space.side-right { grid-template-columns: var(--art) minmax(0, 1fr); }
+.space.side-left .art { grid-column: 2; grid-row: 1 / 3; }
+.space.side-right .art { grid-column: 1; grid-row: 1 / 3; }
+.space.side-left .name, .space.side-left .price { grid-column: 1; }
+.space.side-right .name, .space.side-right .price { grid-column: 2; }
+.space.side-left .name, .space.side-right .name { align-self: end; }
+.space.side-left .price, .space.side-right .price { align-self: start; }
+.lot-art { width: 100%; height: 100%; overflow: visible; }
+.lot-art .grass { fill: var(--grass); }
+.lot-art .tree { fill: var(--tree); }
+.lot-art .wall { fill: var(--wall); }
+.lot-art .wall-dark { fill: var(--wall-dark); }
+.lot-art.mortgaged-lot { filter: grayscale(0.85); opacity: 0.7; }
+.space .boost-x2 { position: absolute; top: 0; left: 0; background: var(--accent); color: #fff; border-radius: 6px; padding: 0 3px; font-size: 0.9em; }
 
 .space .name { overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
 /* Opportunity and Event spaces show a big picture instead of their name (it is still read out by screen readers). */
@@ -376,11 +444,12 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
 .corner-sub { font-size: 0.9em; color: var(--accent); }
 .space.kind-governmenttile { background: var(--tile-bg); }
 
-/* Owner: a round badge with the owner's initial, in the outside corner. */
+/* Owner: the flag on the lot shows the color; this small tag with the owner's initial is in the outside corner,
+   so color is never the only clue. */
 .space .owner {
     position: absolute;
-    width: calc(var(--cell) * 0.3); height: calc(var(--cell) * 0.3); min-width: 14px; min-height: 14px;
-    border-radius: 50%;
+    width: calc(var(--cell) * 0.28); height: calc(var(--cell) * 0.28); min-width: 14px; min-height: 14px;
+    border-radius: 5px;
     display: flex; align-items: center; justify-content: center;
     color: #fff; font-family: var(--display); font-weight: 700; font-size: calc(var(--cell) * 0.18);
     border: 2px solid var(--space-bg);
@@ -390,7 +459,7 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
 .space.side-top .owner { top: 2px; right: 2px; }
 .space.side-left .owner { top: 2px; left: 2px; }
 .space.side-right .owner { top: 2px; right: 2px; }
-.space .owner-note { position: absolute; left: 2px; bottom: 2px; background: var(--outline); color: #fff; border-radius: 4px; padding: 0 3px; font-size: 0.9em; }
+.space .owner-note { position: absolute; left: 2px; bottom: 2px; background: #2A2438; color: #fff; border-radius: 4px; padding: 0 3px; font-size: 0.9em; }
 .space.side-left .owner-note { left: auto; right: calc(var(--cell) * 0.5); }
 .space .opening { position: absolute; top: 2px; left: 2px; color: var(--accent); }
 .space.mortgaged { background: repeating-linear-gradient(45deg, var(--space-bg) 0 6px, var(--mortgage) 6px 9px); }
@@ -398,16 +467,18 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
 /* Player pieces: big round tokens with the player's initial (so color is never the only clue). */
 /* Pieces stand on the outer edge of a space (away from the color band) so the street name stays readable. */
 .space .tokens { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; align-content: center; gap: 1px; pointer-events: none; padding: 2px; }
-.space.side-bottom .tokens, .space.side-corner .tokens { align-content: flex-end; align-items: flex-end; }
-.space.side-top .tokens { align-content: flex-start; align-items: flex-start; }
-.space.side-left .tokens { justify-content: flex-start; }
-.space.side-right .tokens { justify-content: flex-end; }
+/* Pieces stand on the picture, never on the street name. */
+.space.side-corner .tokens { align-content: flex-end; align-items: flex-end; }
+.space.side-bottom .tokens { bottom: auto; height: var(--art); }
+.space.side-top .tokens { top: auto; height: var(--art); }
+.space.side-left .tokens { left: auto; width: var(--art); }
+.space.side-right .tokens { right: auto; width: var(--art); }
 .token {
     display: inline-flex; align-items: center; justify-content: center;
     width: 2rem; height: 2rem; border-radius: 50%;
-    color: #fff; font-family: var(--display); font-weight: 700; font-size: 1rem;
+    color: #fff; font-family: var(--display); font-weight: 800; font-size: 1rem;
     border: 3px solid #fff;
-    box-shadow: 0 3px 0 rgba(43, 45, 66, 0.4);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 3px 0 rgba(22, 50, 79, 0.35);
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
     flex: none;
 }
@@ -415,14 +486,17 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
 .space .tokens.crowded .token { width: calc(var(--cell) * 0.4); height: calc(var(--cell) * 0.4); font-size: calc(var(--cell) * 0.2); border-width: 2px; }
 .space .token.active { width: calc(var(--cell) * 0.62); height: calc(var(--cell) * 0.62); box-shadow: 0 0 0 3px var(--highlight), 0 3px 6px rgba(0, 0, 0, 0.45); z-index: 1; }
 
-.space.highlight { box-shadow: 0 0 0 3px var(--outline), 0 0 0 6px var(--highlight); z-index: 2; }
+.space.highlight { box-shadow: inset 0 -3px 0 var(--space-shadow), 0 0 0 3px var(--highlight), 0 0 0 6px rgba(255, 210, 63, 0.45); z-index: 2; }
 
+/* The middle of the board: a patch of grass with a little toy city drawn at the bottom. Notices and decisions sit on top. */
 .board-center {
+    position: relative;
     grid-column: 2 / 13;
     grid-row: 2 / 13;
     min-width: 0; min-height: 0;
     background: var(--board-center);
     border-radius: 16px;
+    box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.12);
     padding: 0.9rem;
     overflow: auto;
     display: flex;
@@ -430,22 +504,29 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
     gap: 0.8rem;
 }
 
+.board-center > .city-scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; pointer-events: none; z-index: 0; }
+.board-center > :not(.city-scene) { position: relative; z-index: 1; }
+.city-scene .ground { fill: var(--grass); }
+.city-scene .road { stroke: var(--road); }
+.city-scene .road-line { stroke: var(--road-line); }
+.city-scene .tree { fill: var(--tree); }
+.city-scene .window { fill: var(--window); }
+
 /* ---------- Notices: what just happened, at the top of the board. They fade away by themselves. ---------- */
 
 .notices { display: flex; flex-direction: column; gap: 0.45rem; }
 .notice {
     display: flex; align-items: center; gap: 0.7rem;
-    background: var(--panel);
-    border: 2.5px solid var(--outline);
+    background: var(--panel-2);
     border-radius: 16px;
-    padding: 0.5rem 0.9rem;
-    box-shadow: 0 4px 0 var(--outline);
+    padding: 0.5rem 0.9rem 0.65rem;
+    box-shadow: inset 0 -4px 0 var(--edge), 0 4px 0 var(--drop);
     font-size: 1.08rem; font-weight: 700;
     overflow: hidden;
     animation: notice-life calc(6s * var(--anim-scale, 1)) ease-in forwards;
 }
 .notice p { margin: 0; flex: 1; }
-.notice.older { filter: opacity(0.6); font-size: 0.92rem; padding: 0.2rem 0.75rem; box-shadow: none; border-width: 2px; border-color: var(--soft-line); margin: 0 0.6rem; }
+.notice.older { filter: opacity(0.75); font-size: 0.92rem; padding: 0.2rem 0.75rem; box-shadow: none; margin: 0 0.6rem; }
 .notice.older .notice-icon { width: 1.7rem; height: 1.7rem; border-radius: 9px; }
 .notice-icon {
     display: inline-flex; align-items: center; justify-content: center;
@@ -459,8 +540,8 @@ input[type=range] { accent-color: var(--primary); width: 100%; border: 0; paddin
     align-self: center;
     display: flex; align-items: center; justify-content: center; gap: 0.4rem;
     width: 8rem; height: 10.5rem; border-radius: 14px;
-    background: #3A86FF; color: #fff; border: 4px solid #fff; box-shadow: 0 5px 0 var(--outline);
-    font-family: var(--display); font-weight: 600; font-size: 1.05rem;
+    background: #3A86FF; color: #fff; box-shadow: inset 0 -6px 0 #2563C9, 0 5px 0 var(--drop);
+    font-family: var(--display); font-weight: 800; font-size: 1.1rem;
     animation: card-flip calc(0.6s * var(--anim-scale, 1)) ease-out;
 }
 button.skip { align-self: flex-end; display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -474,13 +555,12 @@ button.skip { align-self: flex-end; display: inline-flex; align-items: center; g
     grid-template-rows: repeat(3, 1fr);
     width: clamp(44px, calc(var(--cell) * 1.05), 64px);
     aspect-ratio: 1;
-    padding: 7px;
+    padding: 7px 7px 10px;
     background: #fff;
-    border: 2.5px solid #2B2D42;
     border-radius: 22%;
-    box-shadow: 0 4px 0 #2B2D42;
+    box-shadow: inset 0 -5px 0 #D8D0E6, 0 4px 0 var(--drop);
 }
-.pip { width: 72%; aspect-ratio: 1; border-radius: 50%; background: #2B2D42; place-self: center; }
+.pip { width: 72%; aspect-ratio: 1; border-radius: 50%; background: #2A2438; place-self: center; }
 .pip.off { visibility: hidden; }
 .dice-caption { color: var(--muted); font-weight: 700; margin-left: 0.4rem; }
 .dice.three { justify-content: flex-start; margin-bottom: 0.6rem; }
@@ -490,15 +570,14 @@ button.skip { align-self: flex-end; display: inline-flex; align-items: center; g
 
 .decision {
     background: var(--panel);
-    border: 2.5px solid var(--outline);
-    border-radius: 20px;
-    box-shadow: 0 5px 0 var(--outline);
-    padding: 0.8rem 1.1rem 1rem;
+    border-radius: 22px;
+    box-shadow: inset 0 -6px 0 var(--shadow), 0 6px 0 var(--drop);
+    padding: 0.8rem 1.1rem 1.2rem;
 }
 .decision h2 { font-size: 1.35rem; margin: 0.2rem 0 0.7rem; }
 /* Open auction: who is still in, who leads and who has dropped out. */
 .bidders { list-style: none; margin: 0 0 0.7rem; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
-.bidders li { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 12px; border: 2px solid transparent; }
+.bidders li { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 12px; border: 2px solid transparent; background: var(--panel-2); }
 .bidders .token { width: 1.6rem; height: 1.6rem; font-size: 0.8rem; border-width: 2px; }
 .bidders .bidder-state { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
 .bidders li.leading { border-color: var(--player); }
@@ -513,9 +592,9 @@ button.skip { align-self: flex-end; display: inline-flex; align-items: center; g
 
 /* ---------- Property card (a title deed) ---------- */
 
-.property-card { border: 2.5px solid var(--outline); border-radius: 16px; overflow: hidden; background: var(--panel); max-width: 24rem; margin-bottom: 0.6rem; }
+.property-card { border-radius: 18px; overflow: hidden; background: var(--panel-2); max-width: 24rem; margin-bottom: 0.6rem; padding-bottom: 0.4rem; box-shadow: inset 0 -5px 0 var(--edge), 0 4px 0 var(--drop); }
 .property-card p { margin: 0.35rem 0.75rem; }
-.card-band { color: #fff; padding: 0.5rem 0.75rem; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); display: flex; gap: 0.5rem; align-items: center; font-family: var(--display); font-size: 1.2rem; border-bottom: 2.5px solid var(--outline); }
+.card-band { color: #fff; padding: 0.5rem 0.75rem 0.7rem; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); display: flex; gap: 0.5rem; align-items: center; font-family: var(--display); font-size: 1.3rem; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.18); }
 .card-band .code { border: 2px solid #fff; border-radius: 6px; padding: 0 0.35rem; font-size: 0.8rem; }
 .card-band .owner-tag {
     margin-left: auto; display: inline-flex; align-items: center; gap: 0.35rem;
@@ -538,7 +617,8 @@ button.skip { align-self: flex-end; display: inline-flex; align-items: center; g
 .rents { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .rents th { text-align: left; font-weight: normal; padding: 0.15rem 0.75rem; }
 .rents td { text-align: right; padding: 0.15rem 0.75rem; font-weight: 700; }
-.rents tr.current { background: var(--highlight); color: #2B2D42; }
+.rents tr.current { background: var(--highlight); color: #2A2438; }
+.rents tr:nth-child(even):not(.current) { background: var(--panel); }
 .rents caption { text-align: left; font-weight: 700; padding: 0.3rem 0.75rem; }
 .rents.breakdown { margin-bottom: 0.6rem; }
 
@@ -558,16 +638,25 @@ button.skip { align-self: flex-end; display: inline-flex; align-items: center; g
 .zoning { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; }
 
 .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.8rem; }
-.player-card { position: relative; border: 3px solid transparent; display: flex; flex-direction: column; gap: 0.3rem; }
-.player-card.active { border-color: var(--outline); box-shadow: 0 5px 0 var(--outline); }
+.player-card { position: relative; display: flex; flex-direction: column; gap: 0.3rem; }
+/* Whose turn: a white ring around their tray, in their color underneath. */
+.player-card.active { box-shadow: inset 0 -6px 0 var(--shadow), 0 0 0 4px var(--player), 0 6px 0 4px var(--drop); }
+/* A toy block for each property they own, in its group's color. */
+.owned-blocks { display: flex; flex-wrap: wrap; gap: 3px; min-height: 0; }
+.owned-block {
+    width: 15px; height: 17px; flex: none;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.45) 0 30%, transparent 30%), var(--block);
+    border-radius: 3px; box-shadow: inset -5px -3px 0 rgba(0, 0, 0, 0.22);
+}
+.owned-block.mortgaged { filter: grayscale(0.9); opacity: 0.55; }
 .player-card.bankrupt { opacity: 0.55; }
 .player-card header { display: flex; align-items: center; gap: 0.55rem; }
 .player-card .token { width: 2.3rem; height: 2.3rem; }
 .player-card .who { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.player-card .who strong { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.player-card .who strong { font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.1; }
 .player-card .seat-kind { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
 .player-card .badge { background: var(--highlight); color: #2B2D42; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
-.player-card .cash { margin: 0.1rem 0 0; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.player-card .cash { margin: 0.1rem 0 0; font-family: var(--display); font-weight: 800; font-size: 2.1rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .player-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0 0.75rem; margin: 0; font-size: 0.85rem; }
 .player-card dt { color: var(--muted); }
 .player-card dd { margin: 0; font-weight: 700; }
@@ -578,7 +667,7 @@ button.chip.perk { border: 2px solid transparent; box-shadow: none; cursor: poin
 button.chip.perk:hover, button.chip.perk.open { border-color: var(--outline); }
 .player-card .perk-text { margin: 0.2rem 0 0; font-size: 0.88rem; border-left: 4px solid var(--highlight); padding-left: 0.5rem; }
 .momentum { display: inline-flex; gap: 3px; vertical-align: middle; }
-.momentum span { width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 2px solid var(--player, var(--outline)); }
+.momentum span { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid var(--player, var(--outline)); }
 .momentum span.on { background: var(--player, var(--outline)); }
 
 /* ---------- Pass screen and end screen ---------- */
@@ -591,10 +680,10 @@ button.chip.perk:hover, button.chip.perk.open { border-color: var(--outline); }
 }
 .pass-screen h2 { font-size: 2.4rem; margin: 0; }
 
-.end-screen { border: 3px solid var(--outline); box-shadow: 0 5px 0 var(--outline); }
+.end-screen { padding: 1rem 1.4rem 1.4rem; }
 .scoreboard { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 .scoreboard th, .scoreboard td { border-bottom: 1.5px solid var(--soft-line); padding: 0.3rem 0.45rem; text-align: left; }
-.scoreboard tr.winner { background: var(--highlight); color: #2B2D42; }
+.scoreboard tr.winner { background: var(--highlight); color: #2A2438; }
 
 /* Respect "reduce motion" (Section 27): the system setting, or the same switch in this game's Settings. */
 @media (prefers-reduced-motion: reduce) {
@@ -619,9 +708,9 @@ html[data-reduce-motion="true"] * { animation: none !important; transition: none
 #blazor-error-ui .dismiss { cursor: pointer; position: absolute; right: 0.75rem; top: 0.5rem; }
 
 .loading-progress { position: absolute; display: block; width: 8rem; height: 8rem; inset: 20vh 0 auto 0; margin: 0 auto; }
-.loading-progress circle { fill: none; stroke: #E6D7BA; stroke-width: 0.6rem; transform-origin: 50% 50%; transform: rotate(-90deg); }
+.loading-progress circle { fill: none; stroke: #FFF8EC; stroke-width: 0.6rem; transform-origin: 50% 50%; transform: rotate(-90deg); }
 .loading-progress circle:last-child {
-    stroke: #E8553A;
+    stroke: #FF6B4A;
     stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
     transition: stroke-dasharray 0.05s ease-in-out;
 }
@@ -660,11 +749,12 @@ button.primary small { color: inherit; }
 /* The Casino: Dice Poker (decision #164). Tap a die to keep it; kept dice are lifted and outlined. */
 .poker-dice { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.4rem 0 0.7rem; }
 .poker-dice.small { display: inline-flex; gap: 0.3rem; margin: 0; vertical-align: middle; }
-.poker-dice.small .die { width: 2.1rem; padding: 4px; border-width: 2px; box-shadow: 0 2px 0 #2B2D42; }
+.poker-dice.small .die { width: 2.1rem; padding: 4px 4px 6px; box-shadow: inset 0 -3px 0 #D8D0E6, 0 2px 0 var(--drop); }
 .poker-die { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.35rem 0.45rem 0.3rem; background: var(--panel-2); }
 .poker-die .die { width: 3.2rem; }
 .poker-die small { font-weight: 700; color: var(--muted); }
-.poker-die.kept { background: var(--highlight); transform: translateY(-4px); }
+.poker-die.kept { background: var(--highlight); --btn-edge: var(--highlight-edge); transform: translateY(-4px); }
+.poker-die.kept small { color: #2A2438; }
 .poker-die.kept small { color: var(--text); }
 .hand-to-beat { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.3rem 0 0.6rem; }
 .pay-table { border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 0.95rem; }
@@ -677,17 +767,20 @@ button.primary small { color: inherit; }
 /* ---------- Cards ---------- */
 
 .cards { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0; }
+/* Cards are chunky colored toy cards: Opportunity blue, Event yellow, ordinances green. */
 .card-view {
     position: relative; flex: 1 1 11rem; max-width: 16rem;
-    border: 2.5px solid var(--outline); border-radius: 14px;
-    padding: 0.5rem 0.7rem; background: var(--panel);
-    box-shadow: 0 3px 0 var(--outline);
+    border-radius: 16px;
+    padding: 0.6rem 0.8rem 0.8rem; background: var(--panel-2);
+    box-shadow: inset 0 -5px 0 var(--edge), 0 4px 0 var(--drop);
     display: flex; flex-direction: column; gap: 0.25rem;
 }
-.card-view.deck-opportunity { border-top: 10px solid #3A86FF; }
-.card-view.deck-event { border-top: 10px solid #FF6B4A; }
-.card-view.ordinance { border-top: 10px solid #8338EC; max-width: 18rem; }
-.card-view .timing { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+.card-view.deck-opportunity { background: #3A86FF; color: #fff; box-shadow: inset 0 -5px 0 #2563C9, 0 4px 0 var(--drop); }
+.card-view.deck-event { background: #FFD23F; color: #2A2438; box-shadow: inset 0 -5px 0 #D9A916, 0 4px 0 var(--drop); }
+.card-view.ordinance { background: #D1F5E8; color: #10392E; box-shadow: inset 0 -5px 0 #8ED8BE, 0 4px 0 var(--drop); max-width: 18rem; }
+.card-view strong, .card-view h3 { font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+.card-view .timing { font-size: 0.8rem; color: inherit; opacity: 0.85; font-weight: 700; }
+.card-view.deck-opportunity button:not(.primary), .card-view.deck-event button:not(.primary) { color: #2A2438; }
 .card-view p { margin: 0; font-size: 0.92rem; }
 .card-view .copies { position: absolute; top: 0.3rem; right: 0.5rem; font-weight: 700; }
 .card-view details summary { cursor: pointer; font-weight: 700; }
@@ -703,11 +796,11 @@ button.primary small { color: inherit; }
 
 /* ---------- City Council ---------- */
 .vote-choice { border: 2px solid var(--soft-line); border-radius: 12px; display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.5rem 0; }
-.vote-option { border: 2.5px solid var(--outline); border-radius: 12px; padding: 0.45rem 0.9rem; font-size: 1.1rem; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
+.vote-option { background: var(--panel-2); border-radius: 12px; padding: 0.45rem 0.9rem 0.6rem; font-size: 1.1rem; cursor: pointer; box-shadow: inset 0 -4px 0 var(--edge), 0 3px 0 var(--drop); }
 .vote-option.picked { background: var(--primary); color: var(--primary-text); }
 
 .council-reveal { position: fixed; inset: 0; z-index: 60; background: rgba(20, 26, 46, 0.75); display: grid; place-items: center; padding: 1rem; overflow: auto; }
-.reveal-box { background: var(--panel); border: 3px solid var(--outline); box-shadow: 0 6px 0 var(--outline); border-radius: 22px; padding: 1rem 1.4rem; max-width: 40rem; width: 100%; animation: reveal-in calc(0.4s * var(--anim-scale, 1)) ease-out; }
+.reveal-box { background: var(--panel); box-shadow: inset 0 -6px 0 var(--shadow), 0 6px 0 var(--drop); border-radius: 22px; padding: 1rem 1.4rem; max-width: 40rem; width: 100%; animation: reveal-in calc(0.4s * var(--anim-scale, 1)) ease-out; }
 .reveal-box h2 { margin-top: 0; }
 
 /* The money ledger: opened from a player's letter circle. */
@@ -715,8 +808,8 @@ button.primary small { color: inherit; }
 .ledger-button:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 0 0 3px var(--highlight), 0 3px 0 rgba(43, 45, 66, 0.4); }
 .ledger-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(20, 26, 46, 0.75); display: grid; place-items: center; padding: 1rem; }
 .ledger-box {
-    background: var(--panel); border: 3px solid var(--outline); box-shadow: 0 6px 0 var(--outline); border-radius: 22px;
-    padding: 1rem 1.2rem; width: 100%; max-width: 52rem; max-height: calc(100vh - 2rem); display: flex; flex-direction: column; gap: 0.5rem;
+    background: var(--panel); box-shadow: inset 0 -6px 0 var(--shadow), 0 6px 0 var(--drop); border-radius: 22px;
+    padding: 1rem 1.2rem 1.3rem; width: 100%; max-width: 52rem; max-height: calc(100vh - 2rem); display: flex; flex-direction: column; gap: 0.5rem;
     animation: reveal-in calc(0.3s * var(--anim-scale, 1)) ease-out;
 }
 .ledger-box:focus { outline: none; }
@@ -724,7 +817,7 @@ button.primary small { color: inherit; }
 .ledger-head h2 { margin: 0; }
 .ledger-players, .ledger-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .ledger-players .token { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; border-width: 2px; box-shadow: none; }
-.ledger-filters .chip { border: 2px solid var(--outline); box-shadow: none; padding: 0.15rem 0.65rem; }
+.ledger-filters .chip { border: 0; padding: 0.15rem 0.65rem 0.25rem; }
 .ledger-filters .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .ledger-filters .chip[aria-pressed="true"] strong { color: inherit; }
 .ledger-filters .toggle { margin: 0 0 0 auto; }
@@ -740,7 +833,7 @@ button.primary small { color: inherit; }
 .votes td, .votes th { padding: 0.25rem 0.5rem; }
 
 /* The odds meter: green is the Yes share, red is No. The marker is the roll. If it lands in the green, the ordinance passes. */
-.odds-meter { position: relative; display: flex; height: 2.4rem; border: 2.5px solid var(--outline); border-radius: 12px; overflow: hidden; margin: 0.8rem 0; }
+.odds-meter { position: relative; display: flex; height: 2.4rem; border-radius: 12px; overflow: hidden; margin: 0.8rem 0; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2); }
 .odds-meter .yes-part { width: var(--yes); background: #0F8A66; color: #fff; padding: 0.35rem 0.5rem; font-weight: 700; white-space: nowrap; overflow: hidden; }
 .odds-meter .no-part { flex: 1; background: #D2452A; color: #fff; padding: 0.35rem 0.5rem; text-align: right; font-weight: 700; }
 .odds-meter .roll-marker { position: absolute; top: -4px; bottom: -4px; left: var(--roll); width: 8px; margin-left: -4px; background: var(--highlight); border: 2px solid #2B2D42; border-radius: 4px; animation: roll-sweep calc(2s * var(--anim-scale, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -757,7 +850,7 @@ button.primary small { color: inherit; }
 .settings-panel label.toggle { display: flex; }
 .settings-panel .sample { border: 2px dashed var(--soft-line); border-radius: 10px; padding: 0.45rem 0.65rem; }
 .rules-page { max-width: 46rem; margin: 0 auto; padding: 1rem; }
-.rules-page section { background: var(--panel); border-radius: 18px; box-shadow: 0 4px 0 var(--shadow); padding: 0.4rem 1rem; margin: 0.9rem 0; }
+.rules-page section { background: var(--panel); border-radius: 22px; box-shadow: inset 0 -6px 0 var(--shadow), 0 6px 0 var(--drop); padding: 0.4rem 1rem 0.8rem; margin: 0.9rem 0; }
 .rules-page h2 { display: flex; gap: 0.5rem; align-items: center; }
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 0.5rem; top: 0.5rem; z-index: 100; background: var(--highlight); color: #2B2D42; padding: 0.3rem 0.6rem; border-radius: 8px; }
@@ -774,7 +867,7 @@ button.primary small { color: inherit; }
 .space.flash-bad { --flash: var(--bad); }
 
 .player-card .cash { position: relative; }
-.pop { position: absolute; right: 0; top: 0; font-family: var(--display); font-weight: 700; font-size: 1.6rem; pointer-events: none; text-shadow: 0 0 3px var(--panel), 0 0 3px var(--panel); animation: pop-float calc(1.8s * var(--anim-scale, 1)) ease-out forwards; z-index: 2; }
+.pop { position: absolute; right: 0; top: 0; font-family: var(--display); font-weight: 800; font-size: 1.6rem; pointer-events: none; text-shadow: 0 0 3px var(--panel), 0 0 3px var(--panel); animation: pop-float calc(1.8s * var(--anim-scale, 1)) ease-out forwards; z-index: 2; }
 .pop.up { color: var(--good); }
 .pop.down { color: var(--bad); }
 
@@ -791,5 +884,5 @@ button.primary small { color: inherit; }
 @keyframes die-tumble { 0% { transform: rotate(0deg) translateY(0); } 25% { transform: rotate(90deg) translateY(-8px); } 50% { transform: rotate(180deg) translateY(0); } 75% { transform: rotate(270deg) translateY(-8px); } 100% { transform: rotate(360deg) translateY(0); } }
 @keyframes die-land { from { transform: scale(1.5) rotate(-20deg); } }
 @keyframes token-pop { from { transform: scale(1.8); } }
-@keyframes space-flash { 0%, 60% { box-shadow: 0 0 0 4px var(--flash), 0 0 14px var(--flash); } 100% { box-shadow: 0 2px 0 var(--space-shadow); } }
+@keyframes space-flash { 0%, 60% { box-shadow: 0 0 0 4px var(--flash), 0 0 14px var(--flash); } 100% { box-shadow: inset 0 -3px 0 var(--space-shadow); } }
 @keyframes pop-float { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-32px); } }

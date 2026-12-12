@@ -36,6 +36,14 @@
                     @{ var pending = View.Properties.Values.Where(x => x.OwnerId == p.Id && x.IsPending).ToList(); }
                     @if (pending.Count > 0) { <dt>Pending</dt><dd>@pending.Count (owes @UiHelpers.Money(pending.Sum(x => x.PendingBalance)) at GO)</dd> }
                 </dl>
+                @* A little toy block for each street, station and utility they own, in its group's color. *@
+                <div class="owned-blocks" aria-hidden="true">
+                    @foreach (var owned in View.Properties.Where(x => x.Value.OwnerId == p.Id).OrderBy(x => View.Spaces.First(s => s.Id == x.Key).Index))
+                    {
+                        var ownedGroup = UiHelpers.GroupOf(Session.Content, owned.Key);
+                        <span class="owned-block @(owned.Value.IsMortgaged ? "mortgaged" : "")" style="--block:@(ownedGroup?.Color ?? "#9AA0B5")"></span>
+                    }
+                </div>
                 <div class="chips">
                     @if (p.InJail) { <span class="chip bad"><Icon Name="jail" /> In Jail@(p.JailTurns > 0 ? $" (turn {p.JailTurns})" : ""): rent halved</span> }
                     @if (p.IsInsured) { <span class="chip good"><Icon Name="medic" /> Insured</span> }

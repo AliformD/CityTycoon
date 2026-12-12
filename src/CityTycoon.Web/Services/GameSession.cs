@@ -81,6 +81,16 @@ public sealed class GameSession(SettingsService settings, SoundService sounds, I
         Changed?.Invoke();
     }
 
+    /// <summary>Why the engine refused the person's last answer, shown above the question when it comes back. Cleared by the next answer.</summary>
+    public string? Refusal { get; private set; }
+
+    /// <summary>The engine refused an answer: keep the reason so the page can show it with the question again.</summary>
+    public void ShowRefusal(string reason)
+    {
+        Refusal = reason;
+        Changed?.Invoke();
+    }
+
     /// <summary>Set if the game crashed, so the page can show what went wrong.</summary>
     public string? Error { get; private set; }
 
@@ -122,15 +132,14 @@ public sealed class GameSession(SettingsService settings, SoundService sounds, I
     public void Resume(SavedGame save)
     {
         var engine = new GameEngine(GameStateSerializer.FromJson(save.State), Content);
-        Launch(engine, save.Seats, save.AutoPassReactions);
-        foreach (var (id, notes) in save.Notes ?? [])
-            if (bots.TryGetValue(id, out var bot))
-                bot.RestoreNotebook(notes);
+        Launch(engine, save.Seats, save.AutoPassReactions, save);
     }
 
     /// <summary>Starts running a game (new or loaded): gives every seat its controller and starts the host.</summary>
-    private void Launch(GameEngine engine, IReadOnlyDictionary<int, SeatKind> seats, IEnumerable<int> autoPass)
+    /// <param name="save">For a loaded game: the save, so each bot gets its notebook and random numbers back before it plays.</param>
+    private void Launch(GameEngine engine, IReadOnlyDictionary<int, SeatKind> seats, IEnumerable<int> autoPass, SavedGame? save = null)
     {
+        StopRunningGame();
         Engine = engine;
         Seats = seats;
         humans.Clear();
@@ -144,7 +153,7 @@ public sealed class GameSession(SettingsService settings, SoundService sounds, I
         Request = null;
         ShowPassScreen = false;
         Error = null;
-        stopGame?.Cancel();
+        Refusal = null;
         stopGame = new CancellationTokenSource();
 
         // Give every seat its controller. The engine never knows which kind it is.
@@ -170,6 +179,15 @@ public sealed class GameSession(SettingsService settings, SoundService sounds, I
                 controllers[id] = bot;
             }
         }
+
+        // A loaded game: put each bot's notebook and random numbers back before the first move,
+        // because a bot may answer straight away once the game starts running.
+        foreach (var (id, notes) in save?.Notes ?? [])
+            if (bots.TryGetValue(id, out var bot))
+                bot.RestoreNotebook(notes);
+        foreach (var (id, position) in save?.BotRandom ?? [])
+            if (bots.TryGetValue(id, out var bot))
+                bot.RestoreRandomPosition(position);
 
         var host = new GameHost(Engine, controllers);
         _ = RunAsync(host, stopGame.Token); // runs in the background; "_ =" means we don't wait for it here
@@ -205,8 +223,13 @@ public sealed class GameSession(SettingsService settings, SoundService sounds, I
         }
         catch (Exception ex)
         {
+            // A game that was quit or replaced ends here quietly; it must not touch the game that is running now.
+            if (stop.IsCancellationRequested)
+                return;
             Error = ex.Message;
         }
+        if (stop.IsCancellationRequested)
+            return;
         if (host.Engine.State.IsOver)
             await ForgetBrowserSaveAsync();   // a finished game has nothing to continue
         Request = null;
@@ -278,7 +301,8 @@ public sealed class GameSession(SettingsService settings, SoundService sounds, I
     public string CreateSaveText() =>
         new SavedGame(SavedGame.CurrentVersion, DateTime.Now.ToString("d MMM, HH:mm"), Seats.ToDictionary(s => s.Key, s => s.Value),
             autoPassReactions.ToList(), GameStateSerializer.ToJson(Engine!.State),
-            bots.ToDictionary(b => b.Key, b => b.Value.Notebook.ToList())).ToJson();
+            bots.ToDictionary(b => b.Key, b => b.Value.Notebook.ToList()),
+            bots.ToDictionary(b => b.Key, b => b.Value.RandomPosition)).ToJson();
 
     /// <summary>Saves in the browser. Returns false if the browser refused (full or blocked storage).</summary>
     public async Task<bool> SaveInBrowserAsync() =>
@@ -332,13 +356,23 @@ public sealed class GameSession(SettingsService settings, SoundService sounds, I
         if (Request is not { } request)
             return;
         Request = null;
+        Refusal = null;
         Changed?.Invoke();
         humans[request.PlayerId].Answer(action);
     }
 
-    public void Quit()
+    /// <summary>Stops the game loop and any question still waiting for a click, so nothing of the old game stays in memory.</summary>
+    private void StopRunningGame()
     {
         stopGame?.Cancel();
+        foreach (HumanUiController human in humans.Values)
+            human.Cancel();
+        revealDismissed?.TrySetCanceled();
+    }
+
+    public void Quit()
+    {
+        StopRunningGame();
         Engine = null;
         Request = null;
         Changed?.Invoke();

@@ -64,7 +64,12 @@ else
             <DiceView View="view" Rolling="Session.Playback.Rolling" RollingFaces="Session.Playback.RollingFaces" />
             @if (Session.Error != null)
             {
-                <p class="error" role="alert">Something went wrong: @Session.Error</p>
+                <div class="error" role="alert">
+                    <p>Something went wrong: @Session.Error</p>
+                    <p>The game saves itself at the start of each person's turn, so you can carry on from there.</p>
+                    <button class="primary" @onclick="LoadAutosave">Load last autosave</button>
+                    @if (autosaveMessage != null) { <p>@autosaveMessage</p> }
+                </div>
             }
             else if (view.IsOver)
             {
@@ -79,6 +84,10 @@ else
             }
             else if (request != null && !Session.ShowPassScreen)
             {
+                @if (Session.Refusal != null)
+                {
+                    <p class="error" role="alert">That answer wasn't allowed: @Session.Refusal Please choose again.</p>
+                }
                 <DecisionPanel Request="request" Content="Session.Content" Session="Session" OnAnswer="Answer" OnPreview="id => previewFocusId = id" />
             }
             else if (request == null && !Session.Playback.IsPlaying)
@@ -148,7 +157,7 @@ else
                         @foreach (var district in Session.Content.Board.Districts)
                         {
                             var zoning = view.Zoning[district.Id];
-                            <li>@district.Name: <strong>@UiHelpers.ZoningName(zoning)</strong> (up to @EventDescriber.LevelName(Session.Content.Rules.MaxBuildingLevel(zoning)))@(view.ActiveOrdinances.Any(a => a.DistrictId == district.Id && Session.Content.Ordinance(a.OrdinanceId).EffectType == "Preserve") ? " (frozen)" : "")</li>
+                            <li>@district.Name: <strong>@UiHelpers.ZoningName(zoning)</strong> (up to @EventDescriber.LevelName(Session.Content.Rules.MaxBuildingLevel(zoning)))@(view.FrozenDistricts.Contains(district.Id) ? " (frozen)" : "")</li>
                         }
                     </ul>
                 </details>
@@ -196,6 +205,21 @@ else
             : "The browser wouldn't keep the save (it may be full). Use \"Download save file\" instead.";
     }
     private string? previewFocusId;
+    private string? autosaveMessage;
+
+    /// <summary>After a crash: carry on from the autosave made at the start of the last person's turn.</summary>
+    private async Task LoadAutosave()
+    {
+        if (await Session.FindBrowserSaveAsync() is { } save)
+        {
+            autosaveMessage = null;
+            Session.Resume(save);
+        }
+        else
+        {
+            autosaveMessage = "There's no autosave in this browser. Use the menu to load a save file or start a new game.";
+        }
+    }
 
     private static readonly AnimationSpeed[] Speeds = [AnimationSpeed.Slow, AnimationSpeed.Normal, AnimationSpeed.Fast];
 
@@ -262,6 +286,14 @@ else
 
     private void Select(SpaceInfo space) => selectedSpaceId = selectedSpaceId == space.Id ? null : space.Id;
 
+    /// <summary>Players whose character changes the Insured marker price, like " (Medic: free)", so the help text matches what they really pay.</summary>
+    private string InsuredPriceExceptions(PlayerView view)
+    {
+        var others = view.Players.Where(p => !p.IsBankrupt && p.InsuredMarkerCost != Session.Content.Rules.InsuredMarkerCost)
+            .Select(p => $"{p.Name}: {(p.InsuredMarkerCost == 0 ? "free" : UiHelpers.Money(p.InsuredMarkerCost))}").ToList();
+        return others.Count == 0 ? "" : $" ({string.Join(", ", others)})";
+    }
+
     private string SpaceHelp(PlayerView view)
     {
         var space = view.Spaces.First(s => s.Id == selectedSpaceId);
@@ -277,7 +309,7 @@ else
             SpaceKind.Opportunity => "Opportunity: draw an Opportunity card. Only you see it; keep it in your hand to play later.",
             SpaceKind.Event => "Event: draw an Event card. It happens straight away, and everyone sees it.",
             SpaceKind.Landmark when space.Id == "mall" => $"The Mall: buy one of the three face-up Opportunity cards ({string.Join(", ", Session.Content.Rules.MallPrices.Select(UiHelpers.Money))}), or sell one of yours for {UiHelpers.Money(Session.Content.Rules.MallSellPrice)}.",
-            SpaceKind.Landmark when space.Id == "hospital" => $"Hospital: visitors may buy an Insured marker for {UiHelpers.Money(Session.Content.Rules.InsuredMarkerCost)}. It cancels your next hospital bill.",
+            SpaceKind.Landmark when space.Id == "hospital" => $"Hospital: visitors may buy an Insured marker for {UiHelpers.Money(Session.Content.Rules.InsuredMarkerCost)}{InsuredPriceExceptions(view)}. It cancels your next hospital bill.",
             SpaceKind.Landmark when space.Id == "casino" => "Casino: a free chip for a hand of Dice Poker. Keep the dice you like, reroll the rest once. Then call a richer player to a Showdown, if you dare.",
             SpaceKind.Landmark when space.Id == "stadium" => "Stadium: pick a color group. Its rent doubles until your next turn.",
             _ => $"{space.Name}. ",

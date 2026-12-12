@@ -16,6 +16,16 @@ public interface IPlayerController
     Task<GameAction> DecideAsync(PlayerView view, PendingDecision decision, IReadOnlyList<GameAction> legalActions);
 }
 
+/// <summary>
+/// A seat that can be asked again when the engine refuses its answer: a person clicking in the browser.
+/// A bot that sends an illegal answer has a bug, so the host stops the game for bots instead.
+/// </summary>
+public interface IAnswerRefusals
+{
+    /// <summary>The engine refused this answer, for this reason. The same question is asked again next.</summary>
+    void AnswerRefused(PendingDecision decision, GameAction action, string reason);
+}
+
 /// <summary>One thing a player wants to say to the table (decision #160).</summary>
 public sealed record Remark(string Text, int? AboutId = null, TalkTone Tone = TalkTone.Friendly);
 
@@ -78,7 +88,16 @@ public sealed class GameHost(GameEngine engine, IReadOnlyDictionary<int, IPlayer
         {
             ActionResult result = Engine.Submit(playerId, action);
             if (!result.Accepted)
+            {
+                // A person gets the question again with the reason (the game state hasn't changed,
+                // so the other answers in this batch still stand). A bot that does this has a bug.
+                if (controllers[playerId] is IAnswerRefusals person)
+                {
+                    person.AnswerRefused(decisions.First(d => d.PlayerId == playerId), action, result.Error ?? "That answer isn't allowed.");
+                    continue;
+                }
                 throw new InvalidOperationException($"Player {playerId} chose an illegal action: {result.Error}");
+            }
             EventsHappened?.Invoke(result.Events);
         }
         LetPlayersTalk(logBefore);

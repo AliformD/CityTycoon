@@ -44,7 +44,7 @@ public sealed class TradeResponseStep : Step
                 : Why != null ? $"{from} sent a counter-offer: \"{Why}\""
                 : $"{from} sent a counter-offer. Accept it?";
             return StepResult.WaitFor(new PendingDecision(Offer.ToId, DecisionKind.RespondToTrade,
-                prompt, Trade: Offer, CountersLeft: left));
+                prompt, Trade: Offer, CountersLeft: left, Why: Counters > 0 ? Why : null));
         }
 
         if (Accepted == false)

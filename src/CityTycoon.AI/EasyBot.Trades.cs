@@ -224,6 +224,15 @@ public partial class EasyBot
     }
 
     /// <summary>
+    /// Where the bot's own random number generator has got to. A save keeps it, so after loading
+    /// the bot makes exactly the choices it would have made without the save (needed for replays).
+    /// </summary>
+    public ulong RandomPosition => rng.State;
+
+    /// <summary>Puts the random number generator back where a saved game left it.</summary>
+    public void RestoreRandomPosition(ulong position) => rng.State = position;
+
+    /// <summary>
     /// Writes down one trade choice with the sums behind it. The offer is written by whoever made it.
     /// It only reads the bot's own view and never touches the random numbers, so it can't change a game.
     /// </summary>

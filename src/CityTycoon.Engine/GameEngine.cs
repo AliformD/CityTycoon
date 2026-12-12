@@ -215,7 +215,6 @@ public sealed class GameEngine
         return new ActionResult(true, null, State.Log.Skip(logBefore).ToList());
     }
 
-    /// <summary>What one player is allowed to see (Section 20.1).</summary>
     /// <summary>The longest remark <see cref="Say"/> takes.</summary>
     public const int MaxTalkLength = 200;
 
@@ -238,6 +237,7 @@ public sealed class GameEngine
         return new ActionResult(true, null, [said]);
     }
 
+    /// <summary>What one player is allowed to see (Section 20.1).</summary>
     public PlayerView GetView(int viewerId) => PlayerView.Create(State, Content, viewerId);
 
     /// <summary>

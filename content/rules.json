@@ -82,6 +82,8 @@
   "handLimit": 3,
 
   "timedModeDefaultRounds": 40,
+  // Classic games end after this round if more than one player is left: highest net worth wins (decision #168). 0 = no limit.
+  "classicRoundLimit": 150,
 
   "minPlayers": 2,
   "maxPlayers": 6,

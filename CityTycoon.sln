@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CityTycoon.AI.Tests", "test
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CityTycoon.Engine.Tests", "tests\CityTycoon.Engine.Tests\CityTycoon.Engine.Tests.csproj", "{5566554B-431D-40EB-AC95-37FFB0C5E6A1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CityTycoon.Web.Tests", "tests\CityTycoon.Web.Tests\CityTycoon.Web.Tests.csproj", "{C67F8703-38FF-4BB5-A9F5-24217371DBB7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -101,6 +103,18 @@ Global
 		{5566554B-431D-40EB-AC95-37FFB0C5E6A1}.Release|x64.Build.0 = Release|Any CPU
 		{5566554B-431D-40EB-AC95-37FFB0C5E6A1}.Release|x86.ActiveCfg = Release|Any CPU
 		{5566554B-431D-40EB-AC95-37FFB0C5E6A1}.Release|x86.Build.0 = Release|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Debug|x64.Build.0 = Debug|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Debug|x86.Build.0 = Debug|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Release|x64.ActiveCfg = Release|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Release|x64.Build.0 = Release|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Release|x86.ActiveCfg = Release|Any CPU
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -112,5 +126,6 @@ Global
 		{619C7555-E90E-4490-BE54-602AD661AE2F} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{C57556E3-C676-43DC-B786-113174BB3979} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{5566554B-431D-40EB-AC95-37FFB0C5E6A1} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{C67F8703-38FF-4BB5-A9F5-24217371DBB7} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

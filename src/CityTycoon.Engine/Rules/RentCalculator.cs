@@ -94,14 +94,19 @@ public static class RentCalculator
         PropertyType.Utility => $"Base rent ({content.Rules.UtilityRentMultipliers[CountOwned(state, content, ownerId, PropertyType.Utility) - 1]} × dice total {diceTotal})",
         _ when owned.Level == 0 && OwnsFullGroup(state, content, ownerId, def.Group!) => "Base rent (full color set: doubled)",
         _ when owned.Level > 0 => $"Base rent with {Events.EventDescriber.LevelName(owned.Level)}",
+        _ when content.Rules.BareLotRentMultiplier > 1 => $"Bare lot rent (printed rent × {content.Rules.BareLotRentMultiplier})",
         _ => "Base rent",
     };
 
     private static int ColorRent(GameState state, GameContent content, PropertyDefinition def, PropertyState owned, int ownerId)
     {
         int rent = def.Rents![owned.Level];
-        // Full-set rent: base rent doubles when the owner holds the whole group (Section 8.7).
-        if (owned.Level == 0 && OwnsFullGroup(state, content, ownerId, def.Group!))
+        if (owned.Level > 0)
+            return rent;
+        // A bare lot charges more than its printed rent (decision #167), so early landings matter.
+        rent *= content.Rules.BareLotRentMultiplier;
+        // Full-set rent: that doubles again when the owner holds the whole group (Section 8.7).
+        if (OwnsFullGroup(state, content, ownerId, def.Group!))
             rent *= 2;
         return rent;
     }

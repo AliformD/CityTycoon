@@ -164,7 +164,7 @@ Each player picks a **different** character. Each one has a single small ability
 | Character | Ability | Design note |
 | --- | --- | --- |
 | **The Mogul** | In silent (sealed-bid) auctions, your bid counts as $10 higher than it is when bids are compared. You still pay your real bid. You win ties and any silent auction where you're within $10 of the top bid. You also win dice ties. | Small edge in the main buying system. |
-| **The Hustler** | Once per lap, when you roll to move (not a Precision Roll), you may roll **one** of your dice again. Your Stadium pick triples rent instead of doubling it. Your free Casino chip is 50% bigger ($60 instead of $40). | For risk-takers. |
+| **The Hustler** | Once per lap, when you roll to move (not a Precision Roll), you may spend **1 Momentum token** to roll **one** of your dice again (decision #167). Your Stadium pick triples rent instead of doubling it. Your free Casino chip is 50% bigger ($60 instead of $40). | For risk-takers. |
 | **The Commuter** | Start the game with 3 Momentum tokens instead of 2. Your token limit is 4 instead of 2, and you can Nudge up to 4 spaces instead of 2. | More control over movement. |
 | **The Lawyer** | You never pay Jail bail (leaving early is free). When you're sent to Jail, you still collect half the GO salary. You can't be targeted by Audit. | Jail still halves your rent. |
 | **The Contractor** | Your building costs are 25% lower. | Stacks with other discounts (Section 9.4). |
@@ -349,6 +349,7 @@ The values below come from classic Monopoly's price and rent structure. "Full-se
 
 Notes:
 
+- **Bare lots (decision #167):** a property with no buildings charges **2 ×** the base rent printed above (`bareLotRentMultiplier` in rules.json). If the owner holds the whole group it doubles again (4 × the printed number).
 - **Skyscraper rent** is 1.5 × hotel rent, rounded up to the nearest $25.
 - **Railroads:** assessed value $200 each. **Utilities:** assessed value $150 each.
 - **Mortgage value** is 50% of assessed value. Unmortgaging costs the mortgage value plus 10%.
@@ -436,7 +437,7 @@ The City Council is how players change zoning and city rules. Every vote counts 
 
 | Session type | When | Who sets the agenda |
 | --- | --- | --- |
-| **Regular session** | At the end of every 4th round (rounds 4, 8, 12, …) | The player with the **lowest net worth**. Ties go to whoever is next in turn order after the current player. |
+| **Regular session** | At the end of every 6th round (rounds 6, 12, 18, …; decision #167) | The player with the **lowest net worth**. Ties go to whoever is next in turn order after the current player. |
 | **Emergency session** | When someone lands on a revealed City Hall tile, or draws the Emergency Session Event card | The player who triggered it |
 
 ### 11.2 Setting the agenda
@@ -474,8 +475,8 @@ Chance of passing = 200 ÷ 700 = 28.6%. Ana keeps the $80, and her $20 lobbying 
 
 | Ordinance | Copies | Effect | Duration |
 | --- | --- | --- | --- |
-| Rezone Up | 3 | The chosen district goes up one zoning level. | Permanent |
-| Downzone | 2 | The chosen district goes down one zoning level (grandfathering applies). | Permanent |
+| Rezone Up | 4 | The chosen district goes up one zoning level. | Permanent |
+| Downzone | 1 | The chosen district goes down one zoning level (grandfathering applies). | Permanent |
 | Hotel Permit Expansion | 1 | Add 4 hotel permits to the supply. | Permanent |
 | Skyscraper Permit Expansion | 1 | Add 2 skyscraper permits to the supply. | Permanent |
 | Building Moratorium | 1 | Nobody can build anywhere. | 2 rounds |
@@ -531,7 +532,7 @@ Government tiles are city-owned spaces that affect the properties right next to 
 Rent on a property is worked out in this order:
 
 1. **Base rent:**
-   - **Color property:** use the property's rent table at its building level. At level 0, double the base rent if the owner holds the whole group and none of it is mortgaged or pending.
+   - **Color property:** use the property's rent table at its building level. At level 0 (a bare lot), multiply the base rent by 2 (decision #167), and double it again if the owner holds the whole group and none of it is mortgaged or pending.
    - **Railroad:** $25 / $50 / $100 / $200 depending on how many railroads the owner has (pending ones don't count).
    - **Utility:** 4 × the dice total with one utility, 10 × with both. If you got there without rolling (by a card, for example), roll 2 dice to work out the rent.
 2. **Percentage modifiers:** add together every percentage that applies (Government tile neighbors, Rent Control, Tourism Boost, Transit Investment). The total is kept between −75% and +100%.
@@ -779,7 +780,7 @@ You're bankrupt if you owe more than you can raise by selling every building, mo
 
 | Mode | How it ends |
 | --- | --- |
-| **Classic** | Play until only one player isn't bankrupt. |
+| **Classic** | Play until only one player isn't bankrupt, or until the end of round 150 (a safety limit, decision #168), when the game is scored like a Timed game. |
 | **Timed** (recommended, default) | Play a set number of rounds (default 40, adjustable when you start a game; 30 to 45 suits a 90-minute game). After the last round's end-of-round checks, the game is scored. If only one player is left before that, they win. |
 
 ### 16.2 Catch-up mechanics
@@ -860,6 +861,7 @@ Every value below must live in one config file that loads at startup. The rules 
 | `mallPrices` / `mallSellPrice` | [50, 100, 150] / 50 | 15.3 |
 | `handLimit` | 3 | 15.4 |
 | `timedModeDefaultRounds` | 40 | 16.1 |
+| `classicRoundLimit` (0 = no limit) | 150 | 16.1 |
 | Character, perk, tile, card and ordinance numbers | as listed | 5, 12, 13, 15 |
 
 Perk, character, tile, card, and ordinance numbers live in their own content files (Section 21), next to the definitions they belong to.
@@ -1402,7 +1404,7 @@ Each has a default the builder should use until Angel decides otherwise.
 | 4 | How long should Timed mode be? | 30 rounds. |
 | 5 | Should Momentum tokens be tradeable? | Yes. |
 | 6 | Permit supply and zoning starting values feel right? | As in Section 10; tune after simulations. |
-| 7 | Should Council sessions be every 4 rounds? | Yes; tune after playtests. |
+| 7 | Should Council sessions be every 4 rounds? | Every 6 rounds since decision #167. |
 | 8 | Should the Casino stay unlimited even late in the game? | Yes (only the Casino Regulation ordinance caps it). |
 | 9 | Character names and art style? | The names in Section 5, shown as simple icons. |
 

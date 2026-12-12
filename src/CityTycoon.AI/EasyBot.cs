@@ -594,18 +594,21 @@ public partial class EasyBot : IPlayerController
     {
         var dice = decision.Dice!;
         int first = dice[0], second = dice.Count > 1 ? dice[1] : 0;
-        int tokens = Math.Min(view.Me.Momentum / Math.Max(1, content.Rules.NudgeCost), view.Me.NudgeMaxSpaces);
-        double Value(int a, int b)
+        int cost = content.Rules.HustlerRerollCost;
+        int Spaces(int momentum) => Math.Min(momentum / Math.Max(1, content.Rules.NudgeCost), view.Me.NudgeMaxSpaces);
+        // The reroll costs tokens (decision #167): fewer left to Nudge this roll, and each one is worth a Nudge later.
+        double Value(int a, int b, bool rerolled = false)
         {
+            int tokens = Spaces(Math.Max(0, view.Me.Momentum - (rerolled ? cost : 0)));
             int total = a + b;
             double best = Enumerable.Range(-tokens, 2 * tokens + 1)
                 .Where(n => total + n >= 1)
                 .Max(n => LandingScore(view, total + n) - NudgeThreshold * Math.Abs(n));
-            return best + (b != 0 && a == b ? 20 : 0);
+            return best + (b != 0 && a == b ? 20 : 0) - (rerolled ? NudgeThreshold * cost : 0);
         }
         double now = Value(first, second);
         var best = legalActions.OfType<RerollDice>()
-            .Select(r => (Action: r, Average: Enumerable.Range(1, 6).Average(v => r.Die == 1 ? Value(first, v) : Value(v, second))))
+            .Select(r => (Action: r, Average: Enumerable.Range(1, 6).Average(v => r.Die == 1 ? Value(first, v, true) : Value(v, second, true))))
             .OrderByDescending(x => x.Average)
             .FirstOrDefault();
         return best.Action != null && now < best.Average - RerollMargin ? best.Action : new NoThanks();
@@ -673,8 +676,9 @@ public partial class EasyBot : IPlayerController
         bool Counts(string otherId) => view.Properties[otherId].OwnerId == ownerId && !view.Properties[otherId].IsPending;
         double rent = def.Type switch
         {
-            PropertyType.Color => def.Rents![owned.Level]
-                * (owned.Level == 0 && content.GroupMembers(def.Group!).All(m => Counts(m) && !view.Properties[m].IsMortgaged) ? 2 : 1),
+            PropertyType.Color => owned.Level > 0 ? def.Rents![owned.Level]
+                : def.Rents![0] * content.Rules.BareLotRentMultiplier
+                    * (content.GroupMembers(def.Group!).All(m => Counts(m) && !view.Properties[m].IsMortgaged) ? 2 : 1),
             PropertyType.Railroad => content.Rules.RailroadRents[Math.Max(0, CountOfType(view, ownerId, PropertyType.Railroad) - 1)],
             _ => content.Rules.UtilityRentMultipliers[Math.Max(0, CountOfType(view, ownerId, PropertyType.Utility) - 1)] * diceTotal,
         };

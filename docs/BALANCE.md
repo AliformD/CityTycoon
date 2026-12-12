@@ -321,3 +321,34 @@ Decision #165. 4 Hard bots, Timed, 40 rounds, random characters, 1,000 games per
 Which part does the work (seed 1, first group median round / games with one by round 5): Momentum ban alone 14 / 7 %; listed price alone 8 / 28 %; silent last piece alone 8 / 32 %; listed price and silent last piece with Momentum allowed 8 / 27 %. Bots used their 2 starting tokens to Nudge onto Brown and Light Blue in rounds 1 and 2 and start those auctions while everyone still had $1,200; without the tokens, 4 more deeds are still unsold after round 6 and early groups mostly disappear. Ending the first lap for everyone when anyone passes GO (`firstLapEnds` "first") gave median round 11 and 44 % by round 10. Letting the last piece take down payments (`lastPieceDownPayments`) made no measurable difference.
 
 Characters, averaged over both seeds (before → after): Mogul 28.3 → 21.0 % (its edge only works in silent auctions, now mostly the last piece of a set), Commuter 22.7 → 20.2 % (no Momentum for the first ~7 rounds), Medic 20.7 → 26.2 %, Lawyer 26.4 → 29.2 %, Hustler 31.8 → 32.7 % (still just over the target), Contractor, Politician and City Planner moved 2 points or less. Character win rates move up to about 5 points between seeds, so only the Mogul and Medic changes are clearly real.
+
+## Council every 6 rounds, more Rezone Up, bare-lot rent, a paid Hustler reroll (2026-12-12)
+Decision #167. 1,000 games, 4 Hard bots, Timed, 40 rounds, random characters, seed 1. "Before" is main with decisions #165 and #166. Rent by phase and the leader numbers came from a one-off tracker (not kept in the Sim).
+
+| | Before | After |
+| --- | --- | --- |
+| Rent paid by the whole table, rounds 1 to 13 | $237 | $345 |
+| Rent paid, rounds 14 to 26 | $951 | $1,248 |
+| Rent paid, rounds 27 to 40 | $1,630 | $1,927 |
+| Average rent payment | $56 | $72 |
+| Council votes per game | 11.8 | 8.8 |
+| Downzone / Rezone Up passed per game | 1.33 / 0.53 | 0.59 / 0.51 |
+| First color group / first building (median round) | 13 / 14 | 13 / 13 |
+| Building levels standing at the end | 16.1 | 16.3 |
+| Games with a bankruptcy | 14 % | 20 % |
+| Leader after round 20 goes on to win | 45 % | 47 % |
+| Leader after round 30 goes on to win | 68 % | 68 % |
+| Hard seats' wins against Easy (HardVsEasy, seed 1) | 60.9 % | 65.2 % |
+
+| Character | Before | After |
+| --- | --- | --- |
+| Mogul | 19.6 % | 24.5 % |
+| Hustler | 34.7 % | 21.8 % |
+| Commuter | 20.4 % | 24.6 % |
+| Lawyer | 29.5 % | 29.9 % |
+| Contractor | 26.4 % | 24.1 % |
+| Politician | 21.8 % | 25.5 % |
+| City Planner | 21.1 % | 23.6 % |
+| Medic | 26.5 % | 25.9 % |
+
+Every character is now inside the 30 % target. What each part did, tried one at a time the day before: Council every 6 rounds alone changed nothing but the number of votes; the new deck alone took Downzone from 1.33 to 0.69 a game and standing building levels from 16.1 to 17.0; bare-lot rent alone (tried at 3 times) doubled early rent and raised bankruptcy games to 20 %. The Hustler with no reroll at all won 19.0 % and with a free reroll but a normal Stadium 34.7 %, so the reroll was its whole edge; the Stadium triple made no measurable difference. Starting with two Commercial districts instead of one was also tried and changed nothing, so it was not kept.

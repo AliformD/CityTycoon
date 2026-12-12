@@ -48,6 +48,9 @@ public sealed record PlayerView(
 
     public int OrdinanceDeckCount { get; init; }
 
+    /// <summary>Districts whose zoning Historic Preservation has frozen (Section 11.4).</summary>
+    public IReadOnlyList<string> FrozenDistricts { get; init; } = [];
+
     /// <summary>Each player's net worth split into cash, property, buildings, cards and loans (public, like net worth itself).</summary>
     public IReadOnlyDictionary<int, NetWorth.Breakdown> NetWorthBreakdowns { get; init; } = new Dictionary<int, NetWorth.Breakdown>();
 
@@ -123,6 +126,7 @@ public sealed record PlayerView(
             ActiveOrdinances = state.ActiveOrdinances.ToList(),
             NextCouncilRound = (state.Round + content.Rules.CouncilEveryNRounds - 1) / content.Rules.CouncilEveryNRounds * content.Rules.CouncilEveryNRounds,
             OrdinanceDeckCount = state.OrdinanceDeck.Count,
+            FrozenDistricts = content.Board.Districts.Select(d => d.Id).Where(id => Ordinances.OrdinanceRules.IsFrozen(state, content, id)).ToList(),
             NetWorthBreakdowns = state.Players.ToDictionary(p => p.Id, p => NetWorth.Explain(state, content, p.Id, modifiers)),
         };
     }

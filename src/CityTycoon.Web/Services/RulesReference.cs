@@ -23,7 +23,7 @@ public static class RulesReference
         [
             new("goal", "The goal", [
                 $"Everyone starts with {money(r.StartingCash)}. Buy properties, collect rent, build, and watch your net worth. Net worth is your cash, plus the value of your properties, plus everything you built, plus {money(r.HandCardNetWorth)} for each Opportunity card in your hand, minus what you owe on loans.",
-                $"In a Timed game (the default is {r.TimedModeDefaultRounds} rounds) the highest net worth wins when the last round ends. If there is a tie, the player with more cash wins. In a Classic game you play until only one player is left.",
+                $"In a Timed game (the default is {r.TimedModeDefaultRounds} rounds) the highest net worth wins when the last round ends. If there is a tie, the player with more cash wins. In a Classic game you play until only one player is left{(r.ClassicRoundLimit > 0 ? $", or until round {r.ClassicRoundLimit} (a safety limit), when the highest net worth wins" : "")}.",
             ]),
             new("turn", "Your turn", [
                 "Before you roll you can build, sell buildings, mortgage, take or repay loans, and offer trades. Then you roll two dice and move. After you move, whatever you landed on happens, and you can manage your money again before you end your turn.",
@@ -40,7 +40,7 @@ public static class RulesReference
             ]),
             new("rent", "Rent", [
                 "When you land on a property someone else owns, you pay them rent. Rent goes up when the owner has the whole color group, and again with each house, hotel and skyscraper. Railroads pay more the more of them one player owns. Utilities pay a multiple of your dice roll.",
-                $"Rent is halved while you are in Jail. Mortgaged properties collect no rent. Government tiles and City Council ordinances can raise or lower rent.",
+                $"{(r.BareLotRentMultiplier > 1 ? $"A bare lot (no buildings) charges {r.BareLotRentMultiplier} times its printed rent, and twice that again with the whole color group. " : "")}Rent is halved while you are in Jail. Mortgaged properties collect no rent. Government tiles and City Council ordinances can raise or lower rent.",
             ]),
             new("building", "Building and zoning", [
                 $"Own a whole color group to build on it. You build evenly across the group, and at most {r.BuildLimitPerTurn} levels in a turn. Levels one to four are houses, level five is a hotel, and level six is a skyscraper. Hotels and skyscrapers need a permit from a shared supply.",

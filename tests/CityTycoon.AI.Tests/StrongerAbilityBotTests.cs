@@ -1,17 +1,30 @@
 using CityTycoon.Engine;
 using CityTycoon.Engine.Actions;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using CityTycoon.Engine.Content;
 
 namespace CityTycoon.AI.Tests;
 
 /// <summary>Bots use the new Nudge cost (decision #151) and the stronger character abilities (decision #152).</summary>
 public class StrongerAbilityBotTests
 {
-    private static GameEngine NewGame(string? character = null) => GameEngine.NewGame(new GameSetup
+    private static GameEngine NewGame(string? character = null, GameContent? content = null) => GameEngine.NewGame(new GameSetup
     {
         Players = [new("Bot", character), new("Other")],
         Seed = 3,
         ShuffleTurnOrder = false,
-    });
+    }, content);
+
+    /// <summary>The real rules, but with the Hustler's reroll free (as before decision #167), to test which die it picks.</summary>
+    private static readonly GameContent FreeReroll = WithRule("hustlerRerollCost", 0);
+
+    private static GameContent WithRule(string name, int value)
+    {
+        var rules = JsonSerializer.SerializeToNode(GameContent.Default.Rules, ContentLoader.JsonOptions)!.AsObject();
+        rules[name] = value;
+        return GameContent.Default.WithRules(rules.Deserialize<RulesConfig>(ContentLoader.JsonOptions)!);
+    }
 
     private static void PlaceBefore(GameEngine engine, string spaceId, int spaces)
     {
@@ -48,13 +61,13 @@ public class StrongerAbilityBotTests
     [Fact]
     public async Task Hustler_RerollsARollThatLandsOnBigRent()
     {
-        var engine = NewGame("hustler");
+        var engine = NewGame("hustler", FreeReroll);
         engine.State.Player(0).Momentum = 0;
         BigRent(engine);
         PlaceBefore(engine, "platinum-row", 7);
         var decision = new PendingDecision(0, DecisionKind.RerollMove, "", Dice: [3, 4]);
 
-        var choice = await new EasyBot(1).DecideAsync(engine.GetView(0), decision, [new RerollDice(0), new RerollDice(1), new NoThanks()]);
+        var choice = await new EasyBot(1, FreeReroll).DecideAsync(engine.GetView(0), decision, [new RerollDice(0), new RerollDice(1), new NoThanks()]);
 
         Assert.IsType<RerollDice>(choice); // one die (decision #153); either one moves it off the rent
     }
@@ -64,22 +77,37 @@ public class StrongerAbilityBotTests
     {
         // A 6 + 1 lands on Platinum Row. Rerolling the 1 keeps the 6 and moves 7 to 12 spaces, past the danger.
         // Rerolling the 6 could land on it again (1 + 6), so the 1 is the better die to throw.
-        var engine = NewGame("hustler");
+        var engine = NewGame("hustler", FreeReroll);
         engine.State.Player(0).Momentum = 0;
         BigRent(engine);
         PlaceBefore(engine, "platinum-row", 7);
         var decision = new PendingDecision(0, DecisionKind.RerollMove, "", Dice: [6, 1]);
 
-        var choice = await new HardBot(1).DecideAsync(engine.GetView(0), decision, [new RerollDice(0), new RerollDice(1), new NoThanks()]);
+        var choice = await new HardBot(1, FreeReroll).DecideAsync(engine.GetView(0), decision, [new RerollDice(0), new RerollDice(1), new NoThanks()]);
 
         Assert.Equal(new RerollDice(1), choice);
+    }
+
+    [Fact]
+    public async Task Hustler_NudgesOffBigRent_RatherThanPayAReroll()
+    {
+        // The reroll costs the only token (decision #167); a 1-space Nudge dodges the rent for sure.
+        var engine = NewGame("hustler");
+        engine.State.Player(0).Momentum = 1;
+        BigRent(engine);
+        PlaceBefore(engine, "platinum-row", 7);
+        var decision = new PendingDecision(0, DecisionKind.RerollMove, "", Dice: [3, 4]);
+
+        var choice = await new HardBot(1).DecideAsync(engine.GetView(0), decision, [new RerollDice(0), new RerollDice(1), new NoThanks()]);
+
+        Assert.Equal(new NoThanks(), choice);
     }
 
     [Fact]
     public async Task Hustler_KeepsAnOrdinaryRoll()
     {
         var engine = NewGame("hustler");
-        engine.State.Player(0).Momentum = 0;
+        engine.State.Player(0).Momentum = 1; // just enough for the reroll (decision #167), none left to Nudge
         PlaceBefore(engine, "jail", 7);
         var decision = new PendingDecision(0, DecisionKind.RerollMove, "", Dice: [3, 4]);
 

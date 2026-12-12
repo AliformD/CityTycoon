@@ -9,6 +9,8 @@
   "nudgeMaxSpaces": 2,
   "nudgeCost": 1,
   "precisionRollCost": 2,
+  // Momentum tokens the Hustler spends on their once-a-lap move reroll (decision #167).
+  "hustlerRerollCost": 1,
 
   "goSalary": 300,
   // Passing GO gives no Momentum (decision #140). Tokens come from spaces and cards instead.
@@ -37,6 +39,10 @@
   "lastPieceDownPayments": false,
   "maxPendingProperties": 2,
 
+  // Rent on a bare lot (a color property with no buildings, outside a full set) is this many times
+  // its printed base rent (decision #167). A full set still doubles the printed base rent instead.
+  "bareLotRentMultiplier": 2,
+
   "mortgagePercent": 50,
   "unmortgageFeePercent": 10,
 
@@ -52,7 +58,8 @@
     { "minPlayers": 5, "maxPlayers": 6, "hotelPermits": 12, "skyscraperPermits": 4 }
   ],
 
-  "councilEveryNRounds": 4,
+  // City Council every 6 rounds (decision #167): fewer stops in a 40-round game.
+  "councilEveryNRounds": 6,
   "voteInfluence": 100,
   "publicOpinionInfluence": 100,
 
@@ -75,6 +82,8 @@
   "handLimit": 3,
 
   "timedModeDefaultRounds": 40,
+  // Classic games end after this round if more than one player is left: highest net worth wins (decision #168). 0 = no limit.
+  "classicRoundLimit": 150,
 
   "minPlayers": 2,
   "maxPlayers": 6,

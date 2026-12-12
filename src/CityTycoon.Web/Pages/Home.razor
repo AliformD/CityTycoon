@@ -6,43 +6,45 @@
 <PageTitle>City Tycoon</PageTitle>
 
 <main class="menu">
-    <header class="hero">
-        <span class="brand-mark big-mark" aria-hidden="true"><Icon Name="build" /></span>
-        <h1 class="brand-name">City <span>Tycoon</span></h1>
-        <p class="tagline">Buy streets, build up the city, and outsmart the City Council.</p>
-    </header>
+    <div class="menu-side">
+        <header class="hero">
+            <h1 class="brand-name">City Tycoon</h1>
+            <p class="tagline">Buy streets, build up the city, and outsmart the City Council.</p>
+        </header>
 
-    @if (Session.HasGame && !Session.Engine!.State.IsOver)
-    {
-        <p><button class="big" @onclick='() => Nav.NavigateTo("play")'>Continue current game</button></p>
-    }
+        @if (Session.HasGame && !Session.Engine!.State.IsOver)
+        {
+            <p><button class="big" @onclick='() => Nav.NavigateTo("play")'>Continue current game</button></p>
+        }
 
-    @if (saved != null)
-    {
-        <section class="saved-game panel" aria-labelledby="saved-title">
-            <h2 id="saved-title">Saved game</h2>
-            <p>@saved.Describe()</p>
-            <div class="save-row">
-                <button class="big primary" @onclick="ContinueSaved">Continue saved game</button>
-                <button class="small" @onclick="ForgetSaved">Delete this save</button>
-            </div>
-        </section>
-    }
+        @if (saved != null)
+        {
+            <section class="saved-game panel" aria-labelledby="saved-title">
+                <h2 id="saved-title">Saved game</h2>
+                <p>@saved.Describe()</p>
+                <div class="save-row">
+                    <button class="big primary" @onclick="ContinueSaved">Continue saved game</button>
+                    <button class="small" @onclick="ForgetSaved">Delete this save</button>
+                </div>
+            </section>
+        }
 
-    <div class="save-row menu-actions">
-        <label class="pill file-pill"><Icon Name="download" />Load a save file <InputFile class="visually-hidden" OnChange="LoadFile" accept=".json,application/json" /></label>
-        <a class="pill" href="rules"><Icon Name="book" />Rules</a>
-        <button class="pill" @onclick="ToggleTheme"><Icon Name="@(Settings.Current.Theme == "night" ? "sun" : "moon")" />@(Settings.Current.Theme == "night" ? "Day" : "Night")</button>
-        <button class="pill" aria-expanded="@showSettings" @onclick="() => showSettings = !showSettings"><Icon Name="gear" />Settings</button>
+        <div class="save-row menu-actions">
+            <label class="pill file-pill"><Icon Name="download" />Load a save file <InputFile class="visually-hidden" OnChange="LoadFile" accept=".json,application/json" /></label>
+            <a class="pill" href="rules"><Icon Name="book" />Rules</a>
+            <button class="pill" @onclick="ToggleTheme"><Icon Name="@(Settings.Current.Theme == "night" ? "sun" : "moon")" />@(Settings.Current.Theme == "night" ? "Day" : "Night")</button>
+            <button class="pill" aria-expanded="@showSettings" @onclick="() => showSettings = !showSettings"><Icon Name="gear" />Settings</button>
+        </div>
+        @if (loadError != null)
+        {
+            <p class="error" role="alert">@loadError</p>
+        }
+        @if (showSettings)
+        {
+            <SettingsPanel />
+        }
+        <CityScene Class="menu-scene" />
     </div>
-    @if (loadError != null)
-    {
-        <p class="error" role="alert">@loadError</p>
-    }
-    @if (showSettings)
-    {
-        <SettingsPanel />
-    }
 
     <section class="setup panel" aria-labelledby="setup-title">
         <h2 id="setup-title">New game</h2>

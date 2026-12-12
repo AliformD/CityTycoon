@@ -1,0 +1,51 @@
+@* The little toy city drawn in the middle of the board and on the menu (Toy Town look). Only decoration. *@
+<svg class="city-scene @Class" viewBox="0 0 640 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <path class="ground" d="M-60 330 L320 150 L700 330 V420 H-60 Z" />
+    <path class="road" d="M-40 360 L320 196 L680 360" fill="none" stroke-width="38" />
+    <path class="road-line" d="M-40 360 L320 196 L680 360" fill="none" stroke-width="3" stroke-dasharray="16 14" />
+    @foreach (var b in Blocks)
+    {
+        <path d="@b.Left" fill="@b.Side" />
+        <path d="@b.Right" fill="@b.Dark" />
+        <path d="@b.Top" fill="@b.Light" />
+        @foreach (var w in b.Windows)
+        {
+            <rect class="window" x="@w.X" y="@w.Y" width="8" height="12" />
+        }
+    }
+    <g class="tree">
+        <circle cx="60" cy="378" r="22" /><circle cx="580" cy="372" r="26" /><circle cx="320" cy="384" r="16" /><circle cx="470" cy="150" r="16" /><circle cx="150" cy="160" r="14" />
+    </g>
+</svg>
+
+@code {
+    [Parameter] public string Class { get; set; } = "";
+
+    private record Window(int X, int Y);
+    private record Block(string Left, string Right, string Top, string Side, string Dark, string Light, Window[] Windows);
+
+    // x, y = bottom front corner; w = half width; h = height; then the three shades of its color.
+    private static Block Make(int x, int y, int w, int h, string side, string dark, string light)
+    {
+        int half = w / 2;
+        var windows = new List<Window>();
+        for (int row = 0; row < h / 40; row++)
+        {
+            windows.Add(new Window(x - w + 10, y - h + 22 + row * 40 - 2));
+            windows.Add(new Window(x - w + 26, y - h + 22 + row * 40 + 6));
+        }
+        return new Block(
+            $"M{x - w} {y} L{x} {y + half} V{y + half - h} L{x - w} {y - h} Z",
+            $"M{x} {y + half} L{x + w} {y} V{y - h} L{x} {y + half - h} Z",
+            $"M{x - w} {y - h} L{x} {y - h - half} L{x + w} {y - h} L{x} {y + half - h} Z",
+            side, dark, light, windows.ToArray());
+    }
+
+    private static readonly Block[] Blocks =
+    [
+        Make(130, 280, 40, 90, "#8B5A2B", "#6A4220", "#B07A45"),
+        Make(230, 240, 40, 130, "#87CEEB", "#5BA9CC", "#B5E3F5"),
+        Make(420, 240, 40, 90, "#D63384", "#A82367", "#EC79B3"),
+        Make(520, 290, 40, 50, "#F28C28", "#C96D14", "#F8B26A"),
+    ];
+}

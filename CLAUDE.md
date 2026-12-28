@@ -7,7 +7,7 @@ Owner: Angel (beginner C# developer, dyslexic). Explain terms plainly, expect ty
 ## What it is
 A Monopoly-like board game in C# (.NET 10). Design: `docs/GAME_DESIGN.md` (numbered sections; Section 29 is the phase plan). Rulings: `docs/DECISIONS.md` (numbered rows, add the next number). How code fits: `docs/ARCHITECTURE.md`. Balance results: `docs/BALANCE.md`.
 
-Status: Phases 0 to 10 done. Phase 11 (online multiplayer) is on hold by Angel's choice; Phase 12 (more content and house rules) is ongoing and open ended. Local hot-seat play plus Easy, Normal and Hard bots works.
+Status: released as **Beta Release 1.0** (v1.0.0-beta). Version and release name live in `Directory.Build.props` (shown on the main menu via `Web/Services/AppVersion.cs`); log each release in `CHANGELOG.md`; steps in `docs/RELEASING.md`. Phases 0 to 10 done. Phase 11 (online multiplayer) is on hold by Angel's choice; Phase 12 (more content and house rules) is ongoing and open ended. Local hot-seat play plus Easy, Normal and Hard bots works.
 
 ## Projects (arrows mean "uses")
 `Web -> AI -> Engine`, `Sim -> AI -> Engine`. The Engine uses nothing of ours (a test enforces it).

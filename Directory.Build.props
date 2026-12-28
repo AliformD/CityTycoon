@@ -1,0 +1,23 @@
+<!--
+  Settings shared by every project in the solution (MSBuild reads this file automatically).
+  The version number lives here, once, so the game, the bots and the Sim all agree.
+  To make the next release, change these numbers (see docs/RELEASING.md).
+-->
+<Project>
+  <PropertyGroup>
+    <!-- 1.0.0 = major.minor.patch. "-beta" marks it as a test release, not the final one. -->
+    <Version>1.0.0-beta</Version>
+    <!-- The friendly name shown on the main menu. -->
+    <ReleaseName>Beta Release 1.0</ReleaseName>
+    <!-- Keep the version text clean (no "+git hash" added to the end). -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Bakes the release name into each program so the game can show it (see Web/Services/AppVersion.cs). -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ReleaseName</_Parameter1>
+      <_Parameter2>$(ReleaseName)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

@@ -2,6 +2,8 @@
 
 A virtual board game inspired by Monopoly, written in C#. The full rules and the build plan are in [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
 
+**Current version: Beta Release 1.0 (v1.0.0-beta).** See [CHANGELOG.md](CHANGELOG.md) for what is in it and [docs/RELEASING.md](docs/RELEASING.md) for how releases are made.
+
 ## What you need
 
 - **Visual Studio 2026** (the free Community edition is fine) with the **"ASP.NET and web development"** workload ticked in the Visual Studio Installer. That workload includes the .NET 10 SDK and everything Blazor needs.
